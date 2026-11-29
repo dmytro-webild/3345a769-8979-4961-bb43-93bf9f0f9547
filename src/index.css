@@ -8,13 +8,13 @@
 }
 
 :root {
-  --primary-cta: #f91814;
+  --primary-cta: #e31b23;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #ffd750;
-  --secondary-cta-text: #1b1b1b;
-  --background-accent: #f4a804;
+  --secondary-cta: #1b1b1b;
+  --secondary-cta-text: #ffffff;
+  --background-accent: #ffd750;
 
-  --background: #f5e3cd;
+  --background: #faf3e0;
   --foreground: #1b1b1b;
   --card: #ffffff;
   --card-foreground: var(--foreground);
@@ -24,15 +24,15 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #ead9c4;
+  --muted: #f0e6d2;
   --muted-foreground: #5c5750;
   --accent: var(--background-accent);
   --accent-foreground: #1b1b1b;
-  --deep: #f91814;
-  --deep-foreground: #f5e3cd;
+  --deep: #e31b23;
+  --deep-foreground: #faf3e0;
   --destructive: #b3120f;
   --destructive-foreground: #ffffff;
-  --border: color-mix(in srgb, #1b1b1b 20%, transparent);
+  --border: color-mix(in srgb, #1b1b1b 15%, transparent);
   --input: #ffffff;
   --ring: var(--primary-cta);
 
