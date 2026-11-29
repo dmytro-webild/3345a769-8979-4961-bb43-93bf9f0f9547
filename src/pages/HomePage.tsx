@@ -39,7 +39,7 @@ export default function HomePage() {
             }
           ]}
           sticker={{
-            imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg",
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=2",
             imageAlt: "Fiesta Spot Mascot - Smash, Eat & Repeat",
             cutout: false
           }}
@@ -51,7 +51,7 @@ export default function HomePage() {
         <FeaturesMascotClaims
           label="Meet Our Mascot"
           title="SMASH EAT & REPEAT"
-          imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3"
           imageAlt="Fiesta Spot Mascot Burger Character"
           cutout={false}
           claimsLeft={[
@@ -67,10 +67,10 @@ export default function HomePage() {
           badge="Fiesta Spot"
           stickers={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg?_wi=2"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg?_wi=2"
             }
           ]}
           edges="top"
@@ -83,7 +83,7 @@ export default function HomePage() {
       {/* Statement Photo Band */}
       <div id="statement-wave-photo-1" data-webild-section="StatementWavePhoto" data-webild-section-id="StatementWavePhoto-1" data-section="photo-band">
         <StatementWavePhoto
-          imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg?_wi=3"
           imageAlt="Fiesta Spot Brand Identity"
           label="SMASH, EAT & REPEAT • CALL +966 55 197 3351"
         />
@@ -126,10 +126,10 @@ export default function HomePage() {
             text: "Call +966 55 197 3351",
             href: "tel:+966551973351"
           }}
-          imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=4"
           imageAlt="Fiesta Spot Burger Character"
           sticker={{
-            imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg"
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg?_wi=4"
           }}
         />
       </div>
