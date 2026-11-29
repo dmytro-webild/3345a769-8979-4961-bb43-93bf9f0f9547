@@ -7,30 +7,31 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
       <header data-webild-section="Header">
         <NavbarPillMenu
-          brand="Stack Shack"
+          brand="Fiesta Spot"
+          brandLogo="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg"
           navItems={[
             {
-              name: "Burgers",
+              name: "Menu",
               href: "#menu"
             },
             {
-              name: "Spots",
-              href: "#locations"
+              name: "Kids Menu",
+              href: "#kids-menu"
             },
             {
-              name: "Order",
-              href: "#order"
+              name: "Brand & Mascot",
+              href: "#mascot"
             },
             {
-              name: "Contact",
-              href: "#contact"
+              name: "Order & Call",
+              href: "tel:+966551973351"
             }
           ]}
           cta={{
-            text: "Order now",
-            href: "#order"
+            text: "+966 55 197 3351",
+            href: "tel:+966551973351"
           }}
-          note="Smash burgers in Austin, Texas since 2017"
+          note="SMASH, EAT & REPEAT • Call +966 55 197 3351"
         />
       </header>
       <main className="flex-grow">
@@ -38,39 +39,39 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterJuggleWordmark
-          brand="Stack Shack"
+          brand="Fiesta Spot"
           links={[
             {
               text: "Home",
               href: "#"
             },
             {
-              text: "Burgers",
+              text: "Full Menu",
               href: "#menu"
             },
             {
-              text: "Spots",
-              href: "#locations"
+              text: "Kids Menu",
+              href: "#kids-menu"
             },
             {
-              text: "Contact",
-              href: "#contact"
+              text: "Call +966 55 197 3351",
+              href: "tel:+966551973351"
             }
           ]}
-          copyright="© 2026 Stack Shack, all rights reserved"
-          tagline="Smashed to order in Austin, est. 2017"
+          copyright="© 2026 Fiesta Spot. All rights reserved. | by veloce labs"
+          tagline="SMASH, EAT & REPEAT • Call +966 55 197 3351 • by veloce labs"
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/still-life-delicious-american-hamburger-2-1600.webp"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/woman-holding-oreo-milkshake-with-whipped-1600.webp"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018080-6qwbzeo5.jpg"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg"
             }
           ]}
         />

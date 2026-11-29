@@ -12,6 +12,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 type NavbarPillMenuProps = {
   brand: string;
   brandHref?: string;
+  brandLogo?: string;
   navItems: { name: string; href: string }[];
   cta?: { text: string; href: string };
   menuLabel?: string;
@@ -29,7 +30,7 @@ const Roll = ({ text }: { text: string }) => (
   </div>
 );
 
-const NavbarPillMenu = ({ brand, brandHref = "#", navItems, cta, menuLabel = "Menu", closeLabel = "Close", note, className }: NavbarPillMenuProps) => {
+const NavbarPillMenu = ({ brand, brandHref = "#", brandLogo, navItems, cta, menuLabel = "Menu", closeLabel = "Close", note, className }: NavbarPillMenuProps) => {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const last = useRef(0);
@@ -92,9 +93,12 @@ const NavbarPillMenu = ({ brand, brandHref = "#", navItems, cta, menuLabel = "Me
         <div className="mx-auto flex w-[var(--container)] items-center justify-between gap-[var(--gap)]">
           <a
             href={brandHref}
-            className="min-w-0 whitespace-nowrap px-[0.1em] py-[0.05em] font-[family-name:var(--font-display,var(--font-heading))] text-[length:clamp(2.25rem,4vw,3.75rem)] leading-[1] uppercase text-primary transition-transform duration-300 hover:scale-105 [-webkit-text-stroke:calc(var(--title-stroke,0em)*2.4)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill]"
+            className="flex items-center gap-2 min-w-0 whitespace-nowrap px-[0.1em] py-[0.05em] font-[family-name:var(--font-display,var(--font-heading))] text-[length:clamp(1.8rem,3.5vw,3.25rem)] leading-[1] uppercase text-primary transition-transform duration-300 hover:scale-105 [-webkit-text-stroke:calc(var(--title-stroke,0em)*2.4)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill]"
           >
-            {brand}
+            {brandLogo && (
+              <img src={brandLogo} alt="" className="h-[1.2em] w-auto rounded-full object-contain bg-card p-0.5 shadow-sm shrink-0" />
+            )}
+            <span>{brand}</span>
           </a>
 
           <div className="relative flex shrink-0 items-center gap-[clamp(0.4rem,0.6vw,0.75rem)]">
