@@ -30,7 +30,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 474,
     descriptionEn: "Combination of savory seasoned beef & tender chicken in soft toasted tacos.",
     badge: "Popular",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-holding-delicious-burger-with-beef-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-holding-delicious-burger-with-beef-1600.webp?_wi=1"
   },
   {
     id: "m2",
@@ -41,7 +41,7 @@ const MENU_ITEMS: MenuItem[] = [
     mealPrice: 29,
     calories: 470,
     descriptionEn: "Grilled chicken layered with melted cheese blend toasted to perfection.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fast-food-menu-two-person-cafe-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fast-food-menu-two-person-cafe-1600.webp?_wi=1"
   },
   {
     id: "m3",
@@ -53,7 +53,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 480,
     descriptionEn: "Slow-cooked juicy beef birria tacos served with rich dipping sauce.",
     badge: "Chef Special",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp?_wi=1"
   },
   {
     id: "m4",
@@ -76,7 +76,7 @@ const MENU_ITEMS: MenuItem[] = [
     mealPrice: 24,
     calories: 410,
     descriptionEn: "Smashed beef patty, melted cheese, pickles & Fiesta sauce.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-tasty-double-burger-with-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-tasty-double-burger-with-1600.webp?_wi=1"
   },
   {
     id: "m6",
@@ -88,7 +88,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 812,
     descriptionEn: "Double stack of crunchy golden chicken fillets with special mayo sauce.",
     badge: "Extra Crispy",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-burger-served-with-fries-basket-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-burger-served-with-fries-basket-1600.webp?_wi=1"
   },
   {
     id: "m7",
@@ -110,7 +110,7 @@ const MENU_ITEMS: MenuItem[] = [
     mealPrice: 24,
     calories: 455,
     descriptionEn: "Crispy chicken tenders wrapped in warm tortilla with fresh sauce.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-enjoying-some-takeaway-burger-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-enjoying-some-takeaway-burger-1600.webp?_wi=1"
   },
   {
     id: "m9",
@@ -133,7 +133,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 28,
     calories: 742,
     descriptionEn: "Creamy garlic white pasta topped with seasoned grilled chicken.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=1"
   },
   {
     id: "p2",
@@ -143,7 +143,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 24,
     calories: 675,
     descriptionEn: "Penne pasta with fresh sauteed garden vegetables in creamy tomato sauce.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=1"
   },
   {
     id: "p3",
@@ -154,7 +154,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 755,
     descriptionEn: "Rich seafood pasta tossed with grilled salmon and tender shrimp.",
     badge: "Premium",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=2"
   },
   {
     id: "p4",
@@ -164,7 +164,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 32,
     calories: 785,
     descriptionEn: "Classic Italian beef bolognese sauce served over al dente pasta.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=2"
   },
   {
     id: "p5",
@@ -175,7 +175,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 896,
     descriptionEn: "Signature kabsa rice bowl loaded with grilled chicken and succulent shrimp.",
     badge: "House Favorite",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=3"
   },
   {
     id: "p6",
@@ -185,7 +185,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 28,
     calories: 813,
     descriptionEn: "Spiced aromatically seasoned kabsa rice topped with tender roasted chicken.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=3"
   },
   {
     id: "p7",
@@ -195,7 +195,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 34,
     calories: 784,
     descriptionEn: "Flavorful kabsa rice served with grilled spiced shrimp.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=4"
   },
 
   // Salads
@@ -208,7 +208,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 390,
     descriptionEn: "Fresh greens with grilled salmon slice, avocado and citrus vinaigrette.",
     badge: "Healthy Choice",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=1"
   },
   {
     id: "s2",
@@ -218,7 +218,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 28,
     calories: 398,
     descriptionEn: "Crisp salad greens topped with sliced grilled chicken breast.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=2"
   },
   {
     id: "s3",
@@ -228,7 +228,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 18,
     calories: 285,
     descriptionEn: "Signature Fiesta mix salad with corn, beans, bell peppers & house dressing.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=3"
   },
 
   // Sides & Sauces
@@ -242,7 +242,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 645,
     descriptionEn: "Seasoned crinkle cut fries (+Chicken & melted cheese option for 24 SR / 745 cal).",
     badge: "Must Try",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=4"
   },
   {
     id: "sd2",
@@ -252,7 +252,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 13,
     calories: 325,
     descriptionEn: "3 pieces of crispy chicken tenders served with dipping sauce.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=1"
   },
   {
     id: "sd3",
@@ -262,7 +262,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 13,
     calories: 240,
     descriptionEn: "Single seasoned beef taco in crisp corn shell.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp?_wi=2"
   },
   {
     id: "sd4",
@@ -272,7 +272,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 12,
     calories: 235,
     descriptionEn: "Single grilled chicken taco.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fast-food-menu-two-person-cafe-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fast-food-menu-two-person-cafe-1600.webp?_wi=2"
   },
   {
     id: "sd5",
@@ -281,7 +281,7 @@ const MENU_ITEMS: MenuItem[] = [
     nameAr: "الصوصات",
     price: 2,
     descriptionEn: "Fiesta Sauce (2 SR) • Feta Sauce (2 SR) • Hot Sauce (2 SR)",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=2"
   },
 
   // Kids Menu
@@ -293,7 +293,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 19,
     descriptionEn: "Crispy chicken tenders + French Fries + 100% Orange Juice.",
     badge: "Includes Fries & Juice",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=3"
   },
   {
     id: "k2",
@@ -303,7 +303,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 19,
     descriptionEn: "Child-sized crispy chicken wrap + French Fries + Orange Juice.",
     badge: "Includes Fries & Juice",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-enjoying-some-takeaway-burger-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-enjoying-some-takeaway-burger-1600.webp?_wi=2"
   },
   {
     id: "k3",
@@ -313,7 +313,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 19,
     descriptionEn: "Juicy beef burger + French Fries + 100% Orange Juice.",
     badge: "Includes Fries & Juice",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-tasty-double-burger-with-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-tasty-double-burger-with-1600.webp?_wi=2"
   },
   {
     id: "k4",
@@ -323,7 +323,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 19,
     descriptionEn: "Crispy chicken burger + French Fries + 100% Orange Juice.",
     badge: "Includes Fries & Juice",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-burger-served-with-fries-basket-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-burger-served-with-fries-basket-1600.webp?_wi=2"
   },
   {
     id: "k5",
@@ -333,7 +333,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 15,
     descriptionEn: "Creamy cheese pasta (Add Chicken +4 SR).",
     badge: "+Chicken Option",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=5"
   },
   {
     id: "k6",
@@ -343,7 +343,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 15,
     descriptionEn: "Mixed sauce pasta bowl (Add Chicken +4 SR).",
     badge: "+Chicken Option",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp"
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=4"
   }
 ];
 
