@@ -138,7 +138,7 @@ const FooterJuggleWordmark = ({ brand, links, copyright, tagline, items = [], ar
         <motion.div
           initial={reduce ? false : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+          viewport={{ once: true, margin: "" }}
           transition={{ duration: 0.9, ease: [0.165, 0.84, 0.44, 1], delay: 0.25 }}
           className="mt-[calc(var(--gap)*1.5)] h-[2px] origin-left bg-border"
         />

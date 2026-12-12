@@ -36,7 +36,7 @@ const Eye = ({ side, top, pupilRef }: { side: "left" | "right"; top: string; pup
       viewBox="0 0 100 40"
       className={cn("absolute bottom-[calc(100%+8%)] left-1/2 w-[160%] -translate-x-1/2 overflow-visible text-[var(--title-stroke-color,var(--card))]", side === "right" && "-scale-x-100")}
     >
-      <path d="M8,34 Q40,-6 92,26" fill="none" stroke="currentColor" strokeWidth={9} strokeLinecap="round" />
+      <path d="" fill="none" stroke="currentColor" strokeWidth={9} strokeLinecap="round" />
     </svg>
     <div className="absolute inset-0 rounded-[50%] bg-card">
       <div ref={pupilRef} className="absolute inset-0">
@@ -162,7 +162,7 @@ const FeaturesMascotClaims = ({
                 duration={1.4}
                 from="100%"
                 ease={[0.23, 1, 0.32, 1]}
-                margin="0px 0px -15% 0px"
+                margin=""
                 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-[1.1] uppercase whitespace-normal [overflow-wrap:anywhere] lg:whitespace-nowrap lg:[overflow-wrap:normal]"
               />
             ))}
@@ -177,7 +177,7 @@ const FeaturesMascotClaims = ({
                 duration={1.4}
                 from="100%"
                 ease={[0.23, 1, 0.32, 1]}
-                margin="0px 0px -15% 0px"
+                margin=""
                 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-[1.1] uppercase whitespace-normal [overflow-wrap:anywhere] lg:whitespace-nowrap lg:[overflow-wrap:normal]"
               />
             ))}

@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
@@ -113,7 +111,7 @@ const NavbarPillMenu = ({ brand, brandHref = "#", brandLogo, navItems, cta, menu
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
               className={cn(
-                "btn-secondary group min-h-0 px-[0.9em] py-[0.3em] text-[length:1.5rem] transition-colors duration-300",
+                "btn-secondary group min-h-0 px-[0.9em] py-[0.3em] text-[length:1.5rem] transition-colors duration-300 cursor-pointer",
                 open
                   ? "bg-primary text-primary-foreground shadow-none hover:bg-primary hover:text-primary-foreground"
                   : light

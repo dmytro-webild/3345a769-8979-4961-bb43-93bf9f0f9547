@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import PopWords from "@/components/animation/PopWords";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import Media from "@/components/kit/Media";
-import { Utensils, Flame, ExternalLink, X, Sparkles } from "lucide-react";
+import PopWords from "@/components/animation/PopWords";
+import NudgeOnLeave from "@/components/animation/NudgeOnLeave";
+import { Utensils, Flame, X, Sparkles, Phone } from "lucide-react";
 
 export interface MenuItem {
   id: string;
@@ -237,7 +238,7 @@ const MENU_ITEMS: MenuItem[] = [
     nameEn: "Mexican Fries",
     nameAr: "مكسيكان فرايز",
     price: 15,
-    mealPrice: 24, // With Chicken
+    mealPrice: 24,
     calories: 645,
     descriptionEn: "Seasoned crinkle cut fries (+Chicken & melted cheese option for 24 SR / 745 cal).",
     badge: "Must Try",
@@ -355,176 +356,186 @@ const CATEGORIES = [
   { id: "kids", labelEn: "Kids Menu", labelAr: "أطباق الأطفال" }
 ] as const;
 
+const TILTS = [-4, 3, -2, 5, -5, 2];
+
 export default function MenuSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [showSheetsModal, setShowSheetsModal] = useState<boolean>(false);
+  const reduce = useReducedMotion();
 
   const filteredItems = activeCategory === "all"
     ? MENU_ITEMS
     : MENU_ITEMS.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="menu" className="relative isolate py-[var(--section-space)] bg-background text-foreground overflow-hidden">
-      <div className="mx-auto w-[var(--container)]">
+    <section id="menu" className="relative isolate bg-background px-[var(--gutter)] py-[var(--section-space)] text-foreground">
+      <div className="mx-auto w-full max-w-[var(--container)]">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-10">
-          <PopWords
-            text="SMASH, EAT & REPEAT"
-            tag="p"
-            className="mb-2 font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-none uppercase text-primary -rotate-2"
-          />
-          <h2 className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] uppercase text-primary leading-none tracking-tight">
-            Our Menu
-          </h2>
-          <p className="mt-3 max-w-xl text-[length:var(--text-body-lg)] text-muted-foreground">
-            Made fresh to order with premium ingredients, bold spices, and our signature Fiesta sauces.
-          </p>
-
-          {/* Button to view scanned menu sheets */}
+        <div className="flex flex-wrap items-end justify-between gap-x-[calc(var(--gap)*3)] gap-y-[var(--gap)]">
+          <div className="min-w-0 max-w-[60rem] flex-1">
+            <PopWords
+              text="SMASH, EAT & REPEAT"
+              tag="p"
+              className="relative z-10 mb-[0.5em] w-fit max-w-full -rotate-[7deg] font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.9] uppercase text-accent [-webkit-text-stroke:calc(var(--title-stroke,0em)*3)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill]"
+            />
+            <PopWords
+              text="Our Menu"
+              tag="h2"
+              size="var(--text-h1)"
+              className="w-full text-balance font-[family-name:var(--font-heading)] font-[var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] uppercase text-primary [-webkit-text-stroke:var(--title-stroke,0em)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill] [overflow-wrap:break-word]"
+            />
+          </div>
           <button
             type="button"
             onClick={() => setShowSheetsModal(true)}
-            className="mt-6 inline-flex items-center gap-2 btn-secondary px-6 py-2.5 text-lg font-bold shadow-md hover:scale-105 transition-transform"
+            className="btn-link cursor-pointer text-[length:var(--text-body-lg)] uppercase"
           >
-            <Utensils className="size-5 text-primary" />
-            <span>View Original Menu Cards (قائمة الطعام المصورة)</span>
-            <ExternalLink className="size-4 opacity-70" />
+            <Utensils className="size-5 text-primary inline mr-1" />
+            <span>Scanned Menu Cards (قائمة الطعام المصورة) →</span>
           </button>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        {/* Category Filter Tabs */}
+        <div className="mt-[calc(var(--gap)*3)] flex flex-wrap items-center gap-[calc(var(--gap)*1.2)]">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-lg font-[family-name:var(--font-heading)] uppercase transition-all duration-300 ${
-                  isActive
-                    ? "bg-primary text-primary-foreground shadow-lg scale-105"
-                    : "bg-card text-foreground hover:bg-muted border border-border"
-                }`}
+                className={isActive ? "btn-primary cursor-pointer" : "btn-secondary cursor-pointer"}
               >
                 <span>{cat.labelEn}</span>
-                <span className="ml-2 text-sm opacity-80 font-sans">({cat.labelAr})</span>
+                <span className="ml-2 text-[0.8em] opacity-80">({cat.labelAr})</span>
               </button>
             );
           })}
         </div>
 
-        {/* Kids Menu Banner highlight if kids tab selected */}
+        {/* Kids Menu Banner Highlight */}
         {activeCategory === "kids" && (
-          <div id="kids-menu" className="mb-10 p-6 rounded-[var(--radius-card)] bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div id="kids-menu" className="mt-[calc(var(--gap)*3)] p-[calc(var(--gap)*2.5)] rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-card rounded-full text-primary font-black text-2xl">
+              <div className="p-3 bg-card rounded-full text-primary font-black text-2xl shrink-0">
                 👶
               </div>
               <div>
-                <h3 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] uppercase">Kids Menu (أطباق الأطفال)</h3>
-                <p className="text-sm md:text-base opacity-95">All main meals include crispy fries & 100% Al Rabie Orange Juice!</p>
+                <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] leading-[0.9] uppercase">Kids Menu (أطباق الأطفال)</h3>
+                <p className="mt-1 text-[length:var(--text-body-lg)] opacity-95">All main meals include crispy fries & 100% Al Rabie Orange Juice!</p>
               </div>
             </div>
-            <div className="px-4 py-2 bg-card text-foreground font-bold rounded-full text-lg shadow">
+            <div className="px-5 py-2 bg-accent text-accent-foreground font-bold rounded-full text-lg uppercase shadow shrink-0">
               Starting at 15 SR
             </div>
           </div>
         )}
 
         {/* Menu Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-[calc(var(--section-space)*0.6)] grid grid-cols-1 gap-[calc(var(--gap)*2.5)] md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filteredItems.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className="card group relative flex flex-col justify-between overflow-hidden p-6 rounded-[var(--radius-card)] bg-card border border-border shadow-md hover:shadow-xl hover:-translate-y-1 transition-all"
-              >
-                <div>
-                  {/* Image header if exists */}
-                  {item.imageSrc && (
-                    <div className="relative mb-4 h-44 w-full overflow-hidden rounded-[var(--radius)] bg-muted">
-                      <Media
-                        src={item.imageSrc}
-                        alt={item.nameEn}
-                        className="size-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {item.badge && (
-                        <span className="absolute top-3 left-3 bg-primary text-primary-foreground px-3 py-1 text-xs font-bold uppercase rounded-full shadow-md">
-                          {item.badge}
-                        </span>
-                      )}
-                      {item.calories && (
-                        <span className="absolute bottom-3 right-3 bg-foreground/80 text-background backdrop-blur-md px-2.5 py-0.5 text-xs font-mono font-bold rounded-md flex items-center gap-1">
-                          <Flame className="size-3 text-accent fill-accent" />
-                          {item.calories} cal
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <div>
-                      <h3 className="text-xl md:text-2xl font-[family-name:var(--font-heading)] uppercase text-foreground leading-tight">
-                        {item.nameEn}
-                      </h3>
-                      <span className="text-sm font-bold text-primary block">{item.nameAr}</span>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <div className="text-2xl font-black font-[family-name:var(--font-heading)] text-primary">
-                        {item.price} <span className="text-sm font-sans font-bold">SR</span>
-                      </div>
-                      {item.mealPrice && (
-                        <div className="text-xs font-bold text-accent-foreground bg-accent/20 px-2 py-0.5 rounded mt-0.5">
-                          Meal: {item.mealPrice} SR
+            {filteredItems.map((item, index) => {
+              const tilt = TILTS[index % TILTS.length];
+              return (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25 }}
+                  className="h-full [container-type:inline-size]"
+                >
+                  <NudgeOnLeave className="h-full">
+                    <article className="kit-card relative flex h-full flex-col overflow-hidden p-[6cqw]">
+                      {item.imageSrc && (
+                        <div className="relative -mx-[6cqw] flex aspect-[5/4] items-center justify-center">
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-x-0 top-1/2 h-[20cqw] -translate-y-1/2 bg-[conic-gradient(var(--primary)_25%,var(--card)_0_50%,var(--primary)_0_75%,var(--card)_0)] [background-size:20cqw_20cqw]"
+                          />
+                          <div style={{ rotate: `${tilt}deg` }} className="relative z-10 aspect-[4/3] w-[64%] overflow-hidden rounded-[var(--radius-image)] shadow-[0_0_0_1.6cqw_var(--title-stroke-color,var(--card))]">
+                            <Media
+                              src={item.imageSrc}
+                              alt={item.nameEn}
+                              loading="lazy"
+                              decoding="async"
+                              draggable={false}
+                              className="size-full object-cover"
+                            />
+                          </div>
+                          {item.badge && (
+                            <p className="absolute left-[6cqw] top-[5cqw] z-20 max-w-[80%] -rotate-[6deg] truncate rounded-[0.4em] bg-accent px-[0.5em] pt-[0.3em] pb-[0.15em] font-[family-name:var(--font-display,var(--font-heading))] text-[length:min(var(--text-h3),7cqw)] leading-[0.9] uppercase text-accent-foreground shadow-[0_0_0_0.9cqw_var(--title-stroke-color,var(--card))]">
+                              {item.badge}
+                            </p>
+                          )}
+                          {item.calories && (
+                            <span className="absolute right-[6cqw] bottom-[3cqw] z-20 rounded-[0.4em] bg-foreground/85 text-background backdrop-blur-md px-[0.5em] py-[0.2em] font-mono text-xs font-bold flex items-center gap-1">
+                              <Flame className="size-3 text-accent fill-accent" />
+                              {item.calories} cal
+                            </span>
+                          )}
                         </div>
                       )}
-                    </div>
-                  </div>
 
-                  {item.descriptionEn && (
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                      {item.descriptionEn}
-                    </p>
-                  )}
-                </div>
+                      <div className="mt-[4cqw] flex items-start justify-between gap-[3cqw]">
+                        <div>
+                          <h3 className="min-w-0 font-[family-name:var(--font-heading)] text-[length:min(calc(var(--text-h3)*1.15),8.5cqw)] font-[var(--heading-weight)] leading-[0.95] tracking-[var(--heading-tracking)] uppercase text-primary">
+                            {item.nameEn}
+                          </h3>
+                          <span className="text-sm font-bold text-primary block mt-0.5">{item.nameAr}</span>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <p className="font-[family-name:var(--font-heading)] text-[length:min(calc(var(--text-h3)*1.15),8.5cqw)] leading-[0.95] uppercase text-card-foreground">
+                            {item.price} SR
+                          </p>
+                          {item.mealPrice && (
+                            <div className="text-xs font-bold text-accent-foreground bg-accent/30 px-2 py-0.5 rounded mt-1">
+                              Meal: {item.mealPrice} SR
+                            </div>
+                          )}
+                        </div>
+                      </div>
 
-                <div className="mt-5 pt-3 border-t border-border/50 flex items-center justify-between text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1 font-semibold text-primary">
-                    <Sparkles className="size-3.5" /> Fiesta Spot Fresh
-                  </span>
-                  <a
-                    href="tel:+966551973351"
-                    className="font-bold text-foreground hover:text-primary transition-colors flex items-center gap-1"
-                  >
-                    Order +966 55 197 3351
-                  </a>
-                </div>
-              </motion.div>
-            ))}
+                      {item.descriptionEn && (
+                        <p className="mt-[3cqw] text-[length:var(--text-body)] leading-[1.3] text-muted-foreground">
+                          {item.descriptionEn}
+                        </p>
+                      )}
+
+                      <div className="mt-auto pt-[4cqw] flex items-center justify-between text-xs text-muted-foreground border-t border-border/40">
+                        <span className="flex items-center gap-1 font-semibold text-primary uppercase">
+                          <Sparkles className="size-3.5" /> Fresh Smashed
+                        </span>
+                        <a
+                          href="tel:+966551973351"
+                          className="btn-link text-sm font-bold uppercase text-foreground hover:text-primary transition-colors"
+                        >
+                          Order →
+                        </a>
+                      </div>
+                    </article>
+                  </NudgeOnLeave>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </div>
 
         {/* Order Callout Banner */}
-        <div className="mt-16 p-8 rounded-[var(--radius-card)] bg-primary text-primary-foreground text-center flex flex-col items-center justify-center shadow-2xl relative overflow-hidden">
-          <div className="relative z-10">
-            <h3 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] uppercase mb-2">
-              Ready to Order Fiesta Spot?
-            </h3>
-            <p className="text-lg md:text-xl max-w-xl mx-auto mb-6 opacity-95">
-              Call us directly at <span className="underline font-black font-mono">+966 55 197 3351</span> for fast takeaway or delivery.
-            </p>
-            <a
-              href="tel:+966551973351"
-              className="inline-flex items-center gap-3 bg-secondary text-secondary-foreground font-black text-xl px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-transform uppercase"
-            >
-              📞 Call +966 55 197 3351
-            </a>
-          </div>
+        <div className="mt-[calc(var(--section-space)*0.8)] p-[calc(var(--gap)*3)] rounded-[var(--radius-card)] bg-deep text-deep-foreground text-center flex flex-col items-center justify-center shadow-xl relative overflow-hidden">
+          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] uppercase mb-3 text-balance">
+            Ready to Order Fiesta Spot?
+          </h3>
+          <p className="text-[length:var(--text-body-lg)] mb-8 opacity-95 max-w-xl text-balance">
+            Call us directly at <span className="underline font-bold">+966 55 197 3351</span> for fast takeaway or delivery.
+          </p>
+          <a
+            href="tel:+966551973351"
+            className="btn-primary text-[length:var(--text-body-lg)]"
+          >
+            <Phone className="size-5" />
+            <span>Call +966 55 197 3351</span>
+          </a>
         </div>
       </div>
 
@@ -535,54 +546,54 @@ export default function MenuSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md p-4 md:p-8 flex flex-col items-center justify-center overflow-y-auto"
+            className="fixed inset-0 z-[9999] bg-primary/40 backdrop-blur-md p-4 md:p-8 flex flex-col items-center justify-center overflow-y-auto"
           >
-            <div className="relative w-full max-w-5xl bg-card rounded-[var(--radius-card)] p-4 md:p-8 text-foreground max-h-[90vh] overflow-y-auto">
+            <div className="relative w-full max-w-5xl kit-card rounded-[var(--radius-card)] p-6 md:p-8 text-foreground max-h-[90vh] overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setShowSheetsModal(false)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-muted text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                className="absolute top-4 right-4 p-2 rounded-full bg-muted text-foreground hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="size-6" />
               </button>
 
-              <div className="text-center mb-6">
-                <h3 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] uppercase text-primary">
+              <div className="mb-6">
+                <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] uppercase text-primary">
                   Fiesta Spot Scanned Menu Cards
                 </h3>
                 <p className="text-sm text-muted-foreground">Original menu pictures provided by Fiesta Spot</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="border border-border rounded-xl p-2 bg-muted/30">
-                  <h4 className="font-bold text-center mb-2 font-[family-name:var(--font-heading)] uppercase text-lg text-primary">
+                <div className="border border-border rounded-xl p-3 bg-muted/30">
+                  <h4 className="font-bold mb-3 font-[family-name:var(--font-heading)] uppercase text-lg text-primary">
                     Main Menu Sheet (قائمة الطعام الرئيسية)
                   </h4>
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018080-6qwbzeo5.jpg"
                     alt="Fiesta Spot Main Menu"
-                    className="w-full h-auto rounded-lg shadow-md object-contain"
+                    className="w-full h-auto rounded-lg shadow-sm object-contain"
                   />
                 </div>
 
-                <div className="border border-border rounded-xl p-2 bg-muted/30">
-                  <h4 className="font-bold text-center mb-2 font-[family-name:var(--font-heading)] uppercase text-lg text-primary">
+                <div className="border border-border rounded-xl p-3 bg-muted/30">
+                  <h4 className="font-bold mb-3 font-[family-name:var(--font-heading)] uppercase text-lg text-primary">
                     Kids Menu Sheet (قائمة الأطفال)
                   </h4>
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg"
                     alt="Fiesta Spot Kids Menu"
-                    className="w-full h-auto rounded-lg shadow-md object-contain"
+                    className="w-full h-auto rounded-lg shadow-sm object-contain"
                   />
                 </div>
               </div>
 
-              <div className="mt-6 text-center">
+              <div className="mt-6">
                 <button
                   type="button"
                   onClick={() => setShowSheetsModal(false)}
-                  className="btn-primary px-8 py-2 text-lg font-bold"
+                  className="btn-primary cursor-pointer"
                 >
                   Close Menu Preview
                 </button>
