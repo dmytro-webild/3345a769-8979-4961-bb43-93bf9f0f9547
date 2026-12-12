@@ -49,7 +49,7 @@ const StatementStickerCta = ({ label, title, description, cta, imageSrc, imageAl
               stagger={0.15}
               from="100%"
               ease={[0.23, 1, 0.32, 1]}
-              margin="0px 0px -15% 0px"
+              margin=""
               className="mt-[calc(var(--gap)*2)] w-full max-w-[32rem] text-[length:var(--text-body-lg)] leading-[1.35]"
             />
           )}

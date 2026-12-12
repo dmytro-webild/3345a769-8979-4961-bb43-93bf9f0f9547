@@ -67,7 +67,7 @@ const StatementCutoutLayers = ({ label, titleLines, items = [], ariaLabel, class
               stagger={0.15}
               from="100%"
               ease={[0.23, 1, 0.32, 1]}
-              margin="0px 0px -15% 0px"
+              margin=""
               className="w-full font-[family-name:var(--font-heading)] text-[length:min(var(--text-h1),var(--fit))] font-[var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [&>div]:-mt-[0.3em] [&>div]:pt-[0.3em] uppercase text-primary [-webkit-text-stroke:var(--title-stroke,0em)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill] [overflow-wrap:break-word]"
             />
           </div>
