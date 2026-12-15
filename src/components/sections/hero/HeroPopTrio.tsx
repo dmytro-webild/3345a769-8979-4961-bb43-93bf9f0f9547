@@ -6,6 +6,8 @@ import PeelSticker from "@/components/animation/PeelSticker";
 import NudgeOnLeave from "@/components/animation/NudgeOnLeave";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import Media from "@/components/kit/Media";
+import BurgerMascotCharacter from "@/components/ui/BurgerMascotCharacter";
+import FoodIconBadge, { type FoodIconKind } from "@/components/ui/FoodIconBadge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -17,7 +19,7 @@ type HeroPopTrioProps = {
   description?: string;
   cta?: { text: string; href: string };
   items: Photo[];
-  sticker?: Photo & { cutout?: boolean };
+  sticker?: { imageSrc?: string; imageAlt?: string; cutout?: boolean; useMascot?: boolean; foodKind?: FoodIconKind };
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
@@ -99,9 +101,27 @@ const HeroPopTrio = ({ label, title, description, cta, items, sticker, introDela
             </motion.div>
           );
         })}
-        {sticker && (
+        {sticker && sticker.useMascot ? (
+          <div
+            className={cn(
+              "absolute -top-[6vw] left-[6%] z-10 aspect-square w-[22vw] max-w-[10rem] lg:pointer-events-auto lg:max-w-none",
+              photos.length < SLOTS.length ? "lg:top-auto lg:bottom-[9%] lg:left-[12vw] lg:w-[13vw]" : "lg:top-[16%] lg:left-[14.5vw] lg:w-[11vw]"
+            )}
+          >
+            <BurgerMascotCharacter size="full" badgeText="" />
+          </div>
+        ) : sticker && sticker.foodKind ? (
+          <div
+            className={cn(
+              "absolute -top-[6vw] left-[6%] z-10 aspect-square w-[18vw] max-w-[8rem] lg:pointer-events-auto lg:max-w-none",
+              photos.length < SLOTS.length ? "lg:top-auto lg:bottom-[9%] lg:left-[12vw] lg:w-[10.5vw]" : "lg:top-[16%] lg:left-[14.5vw] lg:w-[8vw]"
+            )}
+          >
+            <FoodIconBadge kind={sticker.foodKind} size="full" />
+          </div>
+        ) : sticker ? (
           <PeelSticker
-            imageSrc={sticker.imageSrc}
+            imageSrc={sticker.imageSrc || ""}
             imageAlt={sticker.imageAlt}
             cutout={sticker.cutout}
             rotate={-8}
@@ -112,7 +132,7 @@ const HeroPopTrio = ({ label, title, description, cta, items, sticker, introDela
               photos.length < SLOTS.length ? "lg:top-auto lg:bottom-[9%] lg:left-[12vw] lg:w-[10.5vw]" : "lg:top-[16%] lg:left-[14.5vw] lg:w-[8vw]"
             )}
           />
-        )}
+        ) : null}
       </div>
     </section>
   );

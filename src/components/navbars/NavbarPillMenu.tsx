@@ -5,6 +5,8 @@ import { twMerge } from "tailwind-merge";
 import { backOut } from "@/components/animation/PopWords";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
+import FiestaSpotLogo from "@/components/ui/FiestaSpotLogo";
+
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type NavbarPillMenuProps = {
@@ -28,7 +30,7 @@ const Roll = ({ text }: { text: string }) => (
   </div>
 );
 
-const NavbarPillMenu = ({ brand, brandHref = "#", brandLogo, navItems, cta, menuLabel = "Menu", closeLabel = "Close", note, className }: NavbarPillMenuProps) => {
+const NavbarPillMenu = ({ brandHref = "#", navItems, cta, menuLabel = "Menu", closeLabel = "Close", note, className }: NavbarPillMenuProps) => {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const last = useRef(0);
@@ -91,12 +93,9 @@ const NavbarPillMenu = ({ brand, brandHref = "#", brandLogo, navItems, cta, menu
         <div className="mx-auto flex w-[var(--container)] items-center justify-between gap-[var(--gap)]">
           <a
             href={brandHref}
-            className="flex items-center gap-2 min-w-0 whitespace-nowrap px-[0.1em] py-[0.05em] font-[family-name:var(--font-display,var(--font-heading))] text-[length:clamp(1.8rem,3.5vw,3.25rem)] leading-[1] uppercase text-primary transition-transform duration-300 hover:scale-105 [-webkit-text-stroke:calc(var(--title-stroke,0em)*2.4)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill]"
+            className="flex items-center gap-2 min-w-0 whitespace-nowrap px-[0.1em] py-[0.05em] transition-transform duration-300 hover:scale-105"
           >
-            {brandLogo && (
-              <img src={brandLogo} alt="" className="h-[1.2em] w-auto rounded-full object-contain bg-card p-0.5 shadow-sm shrink-0" />
-            )}
-            <span>{brand}</span>
+            <FiestaSpotLogo variant="full" size="md" />
           </a>
 
           <div className="relative flex shrink-0 items-center gap-[clamp(0.4rem,0.6vw,0.75rem)]">

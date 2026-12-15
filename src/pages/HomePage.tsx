@@ -39,9 +39,9 @@ export default function HomePage() {
             }
           ]}
           sticker={{
-            imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=2",
-            imageAlt: "Fiesta Spot Mascot - Smash, Eat & Repeat",
-            cutout: false
+            useMascot: true,
+            imageAlt: "Fiesta Spot Burger Mascot - Smash, Eat & Repeat",
+            cutout: true
           }}
         />
       </div>
@@ -51,6 +51,7 @@ export default function HomePage() {
         <FeaturesMascotClaims
           label="Meet Our Mascot"
           title="SMASH EAT & REPEAT"
+          useMascotComponent={true}
           imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3"
           imageAlt="Fiesta Spot Mascot Burger Character"
           cutout={false}
@@ -101,16 +102,20 @@ export default function HomePage() {
           ]}
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/closeup-shot-cook-placing-fried-bacon-1600.webp"
+              foodKind: "smash-burger",
+              imageAlt: "Fresh Smashed Patties"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-melted-cheese-burger-1600.webp"
+              foodKind: "birria-taco",
+              imageAlt: "Birria Tacos & Quesadillas"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/front-view-burger-table-1600.webp"
+              foodKind: "crispy-chicken",
+              imageAlt: "Crispy Chicken Tenders & Wrap"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/classic-burger-with-french-fries-beer-1600.webp"
+              foodKind: "pasta-kabsa",
+              imageAlt: "Creamy Pastas & Kabsa Bowls"
             }
           ]}
         />
@@ -129,7 +134,8 @@ export default function HomePage() {
           imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=4"
           imageAlt="Fiesta Spot Burger Character"
           sticker={{
-            imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg?_wi=4"
+            useMascot: true,
+            imageAlt: "Fiesta Spot Mascot - Smash, Eat & Repeat"
           }}
         />
       </div>

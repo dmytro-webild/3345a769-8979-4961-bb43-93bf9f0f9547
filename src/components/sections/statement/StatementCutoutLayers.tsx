@@ -4,10 +4,11 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import Media from "@/components/kit/Media";
+import FoodIconBadge, { type FoodIconKind } from "@/components/ui/FoodIconBadge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Cutout = { imageSrc: string; imageAlt?: string; cutout?: boolean };
+type Cutout = { imageSrc?: string; imageAlt?: string; cutout?: boolean; foodKind?: FoodIconKind };
 
 type StatementCutoutLayersProps = {
   label?: string;
@@ -30,12 +31,16 @@ const Layer = ({ item, index, progress, sectionRef }: { item: Cutout; index: num
   const y = useTransform(progress, (p) => p * slot.factor * ((sectionRef.current?.offsetHeight ?? 0) + window.innerHeight));
   return (
     <motion.div style={reduce ? undefined : { y }} className={cn("pointer-events-none absolute aspect-square", slot.place, !item.cutout && "z-[5]")}>
-      {!item.cutout ? (
+      {item.foodKind ? (
+        <div className="size-full flex flex-col items-center justify-center filter drop-shadow-md">
+          <FoodIconBadge kind={item.foodKind} size="full" label={item.imageAlt} />
+        </div>
+      ) : !item.cutout ? (
         <div className="size-full overflow-hidden rounded-full shadow-[0_0_0_0.5vw_var(--title-stroke-color,var(--card))]">
-          <Media src={item.imageSrc} alt={item.imageAlt || ""} aria-hidden={!item.imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
+          <Media src={item.imageSrc || ""} alt={item.imageAlt || ""} aria-hidden={!item.imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
         </div>
       ) : (
-        <Media src={item.imageSrc} alt={item.imageAlt || ""} aria-hidden={!item.imageAlt} loading="lazy" decoding="async" className="size-full object-contain" />
+        <Media src={item.imageSrc || ""} alt={item.imageAlt || ""} aria-hidden={!item.imageAlt} loading="lazy" decoding="async" className="size-full object-contain" />
       )}
     </motion.div>
   );
