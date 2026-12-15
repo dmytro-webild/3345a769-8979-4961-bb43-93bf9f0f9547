@@ -7,6 +7,7 @@ import PeelSticker from "@/components/animation/PeelSticker";
 import WaveEdge from "@/components/animation/WaveEdge";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import Media from "@/components/kit/Media";
+import BurgerMascotCharacter from "@/components/ui/BurgerMascotCharacter";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -15,7 +16,7 @@ type Sticker = { imageSrc: string; imageAlt?: string; cutout?: boolean };
 type FeaturesMascotClaimsProps = {
   label?: string;
   title: string;
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
   cutout?: boolean;
   claimsLeft: string[];
@@ -26,6 +27,7 @@ type FeaturesMascotClaimsProps = {
   eyesTop?: string;
   edges?: "both" | "top" | "bottom" | "none";
   topColor?: string;
+  useMascotComponent?: boolean;
   ariaLabel?: string;
   className?: string;
 };
@@ -60,6 +62,7 @@ const FeaturesMascotClaims = ({
   eyesTop = "14%",
   edges = "both",
   topColor = "var(--background)",
+  useMascotComponent = true,
   ariaLabel,
   className,
 }: FeaturesMascotClaimsProps) => {
@@ -132,21 +135,23 @@ const FeaturesMascotClaims = ({
         </div>
 
         <div className="relative mt-[calc(var(--section-space)*0.5)] grid grid-cols-2 gap-x-[var(--gap)] gap-y-[calc(var(--gap)*2)] lg:block">
-          <div className={cn("relative col-span-2 mx-auto max-w-none", cutout ? "w-full lg:w-[80vw]" : "w-[78%] lg:w-[46vw]")}>
-            {!cutout ? (
+          <div className={cn("relative col-span-2 mx-auto max-w-none flex justify-center items-center py-4", cutout ? "w-full lg:w-[80vw]" : "w-[90%] lg:w-[48vw]")}>
+            {useMascotComponent ? (
+              <BurgerMascotCharacter size="xl" badgeText={badge} className="max-w-full" />
+            ) : !cutout ? (
               <div className="aspect-square w-full overflow-hidden rounded-full shadow-[0_0_0_0.6vw_var(--title-stroke-color,var(--card))]">
-                <Media src={imageSrc} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
+                <Media src={imageSrc || ""} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
               </div>
             ) : (
-              <Media src={imageSrc} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="aspect-square w-full object-contain" />
+              <Media src={imageSrc || ""} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="aspect-square w-full object-contain" />
             )}
-            {eyes && (
+            {eyes && !useMascotComponent && (
               <>
                 <Eye side="left" top={eyesTop} pupilRef={(el) => { pupils.current[0] = el; }} />
                 <Eye side="right" top={eyesTop} pupilRef={(el) => { pupils.current[1] = el; }} />
               </>
             )}
-            {badge && (
+            {badge && !useMascotComponent && (
               <p className="absolute bottom-[12%] right-[10%] w-min max-w-[40%] rotate-[15deg] text-center font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.85] uppercase text-accent [-webkit-text-stroke:calc(var(--title-stroke,0.067em)*3)_var(--title-stroke-color,var(--card))] [paint-order:stroke_fill] [overflow-wrap:break-word]">
                 {badge}
               </p>

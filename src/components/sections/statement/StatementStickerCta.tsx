@@ -4,6 +4,8 @@ import PopWords from "@/components/animation/PopWords";
 import PeelSticker from "@/components/animation/PeelSticker";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import Media from "@/components/kit/Media";
+import BurgerMascotCharacter from "@/components/ui/BurgerMascotCharacter";
+import FoodIconBadge, { type FoodIconKind } from "@/components/ui/FoodIconBadge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -14,7 +16,7 @@ type StatementStickerCtaProps = {
   cta?: { text: string; href: string };
   imageSrc: string;
   imageAlt?: string;
-  sticker?: { imageSrc: string; imageAlt?: string; cutout?: boolean };
+  sticker?: { imageSrc?: string; imageAlt?: string; cutout?: boolean; useMascot?: boolean; foodKind?: FoodIconKind };
   ariaLabel?: string;
   className?: string;
 };
@@ -64,9 +66,17 @@ const StatementStickerCta = ({ label, title, description, cta, imageSrc, imageAl
           <Media src={imageSrc} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
         </div>
 
-        {sticker && (
+        {sticker && sticker.useMascot ? (
+          <div className="absolute left-[50%] bottom-[-6vw] z-30 w-[24vw] max-w-[14rem] -translate-x-1/2 max-md:left-[2%] max-md:translate-x-0 max-md:w-[44vw]">
+            <BurgerMascotCharacter size="full" badgeText="ORDER NOW!" />
+          </div>
+        ) : sticker && sticker.foodKind ? (
+          <div className="absolute left-[50%] bottom-[-4vw] z-30 w-[18vw] max-w-[10rem] -translate-x-1/2 max-md:left-[2%] max-md:translate-x-0 max-md:w-[34vw]">
+            <FoodIconBadge kind={sticker.foodKind} size="full" />
+          </div>
+        ) : sticker ? (
           <PeelSticker
-            imageSrc={sticker.imageSrc}
+            imageSrc={sticker.imageSrc || ""}
             imageAlt={sticker.imageAlt}
             cutout={sticker.cutout}
             rotate={sticker.cutout ? -45 : -8}
@@ -76,7 +86,7 @@ const StatementStickerCta = ({ label, title, description, cta, imageSrc, imageAl
               sticker.cutout ? "bottom-[-13vw] w-[35vw] max-md:bottom-[-14vw] max-md:w-[46vw]" : "bottom-[-4vw] w-[17vw] max-md:bottom-[-8vw] max-md:w-[34vw]"
             )}
           />
-        )}
+        ) : null}
       </div>
     </section>
   );

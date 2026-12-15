@@ -61,18 +61,12 @@ export default function Layout() {
           copyright="© 2026 Fiesta Spot. All rights reserved. | by veloce labs"
           tagline="SMASH, EAT & REPEAT • Call +966 55 197 3351 • by veloce labs"
           items={[
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=1"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg?_wi=1"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018080-6qwbzeo5.jpg"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg?_wi=1"
-            }
+            { foodKind: "smash-burger" },
+            { foodKind: "birria-taco" },
+            { foodKind: "crispy-chicken" },
+            { foodKind: "pasta-kabsa" },
+            { useMascot: true },
+            { useLogo: true }
           ]}
         />
       </footer>

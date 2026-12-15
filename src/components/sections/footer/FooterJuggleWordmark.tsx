@@ -4,10 +4,20 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import PopWords from "@/components/animation/PopWords";
 import Media from "@/components/kit/Media";
+import FoodIconBadge, { type FoodIconKind } from "@/components/ui/FoodIconBadge";
+import BurgerMascotCharacter from "@/components/ui/BurgerMascotCharacter";
+import FiestaSpotLogo from "@/components/ui/FiestaSpotLogo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Item = { imageSrc: string; imageAlt?: string; cutout?: boolean };
+type Item = {
+  imageSrc?: string;
+  imageAlt?: string;
+  cutout?: boolean;
+  foodKind?: FoodIconKind;
+  useMascot?: boolean;
+  useLogo?: boolean;
+};
 
 type FooterJuggleWordmarkProps = {
   brand: string;
@@ -77,12 +87,20 @@ const JuggleItem = ({ item, index, active }: { item: Item; index: number; active
 
   return (
     <div ref={scope} aria-hidden="true" style={{ left: lane.left, opacity: 0 }} className={cn("pointer-events-none absolute bottom-0 aspect-square -translate-x-1/2", lane.size)}>
-      {!item.cutout ? (
+      {item.foodKind ? (
+        <FoodIconBadge kind={item.foodKind} size="full" />
+      ) : item.useMascot ? (
+        <BurgerMascotCharacter size="full" badgeText="" />
+      ) : item.useLogo ? (
+        <div className="size-full flex items-center justify-center p-2 rounded-full bg-card shadow-lg">
+          <FiestaSpotLogo variant="icon" size="full" />
+        </div>
+      ) : !item.cutout ? (
         <div className="size-full overflow-hidden rounded-full shadow-[0_0_0_0.4vw_var(--title-stroke-color,var(--card))]">
-          <Media src={item.imageSrc} alt="" className="size-full object-cover" decoding="async" />
+          <Media src={item.imageSrc || ""} alt="" className="size-full object-cover" decoding="async" />
         </div>
       ) : (
-        <Media src={item.imageSrc} alt="" className="size-full object-contain" decoding="async" />
+        <Media src={item.imageSrc || ""} alt="" className="size-full object-contain" decoding="async" />
       )}
     </div>
   );
