@@ -1,13 +1,11 @@
-import { useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import PopWords from "@/components/animation/PopWords";
-import PeelSticker from "@/components/animation/PeelSticker";
-import WaveEdge from "@/components/animation/WaveEdge";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import Media from "@/components/kit/Media";
-import BurgerMascotCharacter from "@/components/ui/BurgerMascotCharacter";
+import DrawOnScroll from "@/components/animation/DrawOnScroll";
+import EraTitle from "@/components/kit/EraTitle";
+import { MotionMedia } from "@/components/kit/Media";
+import { CheckCircle2 } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -32,159 +30,120 @@ type FeaturesMascotClaimsProps = {
   className?: string;
 };
 
-const Eye = ({ side, top, pupilRef }: { side: "left" | "right"; top: string; pupilRef: (el: HTMLDivElement | null) => void }) => (
-  <div aria-hidden="true" style={{ top }} className={cn("absolute aspect-[2/3] w-[7.5%]", side === "left" ? "left-[36%]" : "right-[36%]")}>
-    <svg
-      viewBox="0 0 100 40"
-      className={cn("absolute bottom-[calc(100%+8%)] left-1/2 w-[160%] -translate-x-1/2 overflow-visible text-[var(--title-stroke-color,var(--card))]", side === "right" && "-scale-x-100")}
-    >
-      <path d="" fill="none" stroke="currentColor" strokeWidth={9} strokeLinecap="round" />
-    </svg>
-    <div className="absolute inset-0 rounded-[50%] bg-card">
-      <div ref={pupilRef} className="absolute inset-0">
-        <div className="absolute left-[50%] top-1/2 aspect-[2.2/3] w-[38%] -translate-y-1/2 rounded-[50%] bg-foreground" />
-      </div>
-    </div>
-  </div>
-);
+const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 const FeaturesMascotClaims = ({
-  label,
-  title,
-  imageSrc,
-  imageAlt = "",
-  cutout = false,
-  claimsLeft,
-  claimsRight,
-  badge,
-  stickers = [],
-  eyes = false,
-  eyesTop = "14%",
-  edges = "both",
-  topColor = "var(--background)",
-  useMascotComponent = true,
+  label = "Culinary Excellence",
+  title = "SMASH EAT & REPEAT",
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3",
+  imageAlt = "Fiesta Spot Gourmet Dining",
+  claimsLeft = [],
+  claimsRight = [],
+  badge = "Gourmet Quality",
   ariaLabel,
   className,
 }: FeaturesMascotClaimsProps) => {
   const reduce = useReducedMotion();
-  const pupils = useRef<(HTMLDivElement | null)[]>([]);
-  const top = edges === "both" || edges === "top";
-  const bottom = edges === "both" || edges === "bottom";
-  const [stickerA, stickerB] = stickers;
-
-  useEffect(() => {
-    if (!eyes || reduce) return;
-    const move = (event: PointerEvent) => {
-      const angle = (Math.atan2(event.clientY - window.innerHeight / 2, event.clientX - window.innerWidth / 2) * 180) / Math.PI;
-      pupils.current.forEach((el) => el && (el.style.transform = `rotate(${angle}deg)`));
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [eyes, reduce]);
+  const sectionRef = useRef<HTMLElement>(null);
 
   return (
     <section
+      ref={sectionRef}
       aria-label={ariaLabel || title}
-      data-nav-theme="light"
-      className={cn(
-        "relative isolate z-[1] overflow-x-clip bg-deep text-deep-foreground [--wave-h:clamp(5rem,16vw,18.75rem)]",
-        bottom && "mb-[calc(var(--wave-h)*0.55)]",
-        className
-      )}
+      className={cn("relative z-10 bg-deep pb-[var(--section-space)] pt-[var(--section-space)] text-deep-foreground border-t border-border/20", className)}
     >
-      {top && <WaveEdge side="top" inside color={topColor} />}
-      {bottom && <WaveEdge side="bottom" className="text-deep" />}
-
-      <div
-        className={cn(
-          "relative mx-auto w-[var(--container)]",
-          bottom ? "pb-[calc(var(--section-space)+var(--wave-h)*0.8)]" : "pb-[var(--section-space)]",
-          top ? "pt-[calc(var(--section-space)+var(--wave-h)*0.6)]" : "pt-[var(--section-space)]"
-        )}
-      >
-        {stickerA && (
-          <PeelSticker
-            imageSrc={stickerA.imageSrc}
-            imageAlt={stickerA.imageAlt}
-            cutout={stickerA.cutout}
-            className={cn("absolute left-[2vw] z-10 aspect-square w-[14vw] max-md:w-[22vw]", top ? "top-[calc(var(--wave-h)*0.9)]" : "top-[var(--section-space)]")}
-          />
-        )}
-        {stickerB && (
-          <PeelSticker
-            imageSrc={stickerB.imageSrc}
-            imageAlt={stickerB.imageAlt}
-            cutout={stickerB.cutout}
-            delay={0.15}
-            className={cn("absolute right-0 z-10 aspect-square w-[16vw] max-md:w-[22vw]", top ? "top-[calc(var(--wave-h)*1.9)] max-md:top-[calc(var(--wave-h)*0.9)]" : "top-[calc(var(--section-space)*2)]")}
-          />
-        )}
-
-        <div className="relative flex flex-col items-center text-center max-md:pt-[16vw]">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <svg viewBox="0 0 40 40" aria-hidden="true" className="h-8 w-8 text-accent lg:h-10 lg:w-10">
+            {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
+              <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
+            ))}
+          </svg>
+          <div className="h-12 w-px">
+            <DrawOnScroll d="" viewBox="0 0 1 48" strokeWidth={1} className="h-12 text-accent opacity-50" />
+          </div>
           {label && (
-            <p className="relative z-0 mb-[calc(var(--text-h3)*0.9)] w-fit max-w-full -rotate-[8deg] font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.9] uppercase text-deep opacity-[0.65] [-webkit-text-stroke:calc(var(--title-stroke,0.067em)*3)_var(--title-stroke-color,var(--card))] [paint-order:stroke_fill]">
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.8, ease: EASE }}
+              className="max-w-[18rem] text-balance text-center text-[length:var(--text-label)] font-semibold uppercase leading-[1.5] tracking-[var(--label-tracking)] text-accent"
+            >
               {label}
-            </p>
+            </motion.p>
           )}
-          <PopWords
-            text={title}
-            tag="h2"
-            size="var(--text-h1)"
-            className="relative z-10 w-full max-w-[75vw] max-md:max-w-full font-[family-name:var(--font-heading)] font-[var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] uppercase text-balance [overflow-wrap:break-word]"
-          />
         </div>
 
-        <div className="relative mt-[calc(var(--section-space)*0.5)] grid grid-cols-2 gap-x-[var(--gap)] gap-y-[calc(var(--gap)*2)] lg:block">
-          <div className={cn("relative col-span-2 mx-auto max-w-none flex justify-center items-center py-4", cutout ? "w-full lg:w-[80vw]" : "w-[90%] lg:w-[48vw]")}>
-            {useMascotComponent ? (
-              <BurgerMascotCharacter size="xl" badgeText={badge} className="max-w-full" />
-            ) : !cutout ? (
-              <div className="aspect-square w-full overflow-hidden rounded-full shadow-[0_0_0_0.6vw_var(--title-stroke-color,var(--card))]">
-                <Media src={imageSrc || ""} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
-              </div>
-            ) : (
-              <Media src={imageSrc || ""} alt={imageAlt} aria-hidden={!imageAlt} loading="lazy" decoding="async" className="aspect-square w-full object-contain" />
-            )}
-            {eyes && !useMascotComponent && (
-              <>
-                <Eye side="left" top={eyesTop} pupilRef={(el) => { pupils.current[0] = el; }} />
-                <Eye side="right" top={eyesTop} pupilRef={(el) => { pupils.current[1] = el; }} />
-              </>
-            )}
-            {badge && !useMascotComponent && (
-              <p className="absolute bottom-[12%] right-[10%] w-min max-w-[40%] rotate-[15deg] text-center font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.85] uppercase text-accent [-webkit-text-stroke:calc(var(--title-stroke,0.067em)*3)_var(--title-stroke-color,var(--card))] [paint-order:stroke_fill] [overflow-wrap:break-word]">
-                {badge}
-              </p>
-            )}
-          </div>
-          <div className="z-10 flex min-w-0 flex-col lg:absolute lg:bottom-[14%] lg:left-0">
+        <div className="mt-6 w-full text-center">
+          <EraTitle text={title} script="quality" className="uppercase text-deep-foreground" scriptClassName="text-accent" />
+        </div>
+
+        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-3">
+          {/* Claims Left */}
+          <div className="flex flex-col gap-4">
             {claimsLeft.map((claim, i) => (
-              <MaskedLineReveal
+              <motion.div
                 key={i}
-                text={claim}
-                tag="p"
-                delay={i * 0.15}
-                duration={1.4}
-                from="100%"
-                ease={[0.23, 1, 0.32, 1]}
-                margin=""
-                className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-[1.1] uppercase whitespace-normal [overflow-wrap:anywhere] lg:whitespace-nowrap lg:[overflow-wrap:normal]"
-              />
+                initial={reduce ? false : { opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="kit-card p-5 border border-white/10 bg-card/40 flex items-center gap-4"
+              >
+                <div className="p-2 rounded-full bg-primary/20 text-primary shrink-0">
+                  <CheckCircle2 className="size-5" />
+                </div>
+                <p className="font-[family-name:var(--font-heading)] font-semibold text-[length:var(--text-body-lg)] uppercase tracking-wide text-foreground">
+                  {claim}
+                </p>
+              </motion.div>
             ))}
           </div>
-          <div className="z-10 flex min-w-0 flex-col text-right lg:absolute lg:bottom-[14%] lg:right-0">
+
+          {/* Center Showcase Framed Image */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="relative mx-auto aspect-square w-full max-w-[22rem] overflow-hidden border border-accent/40 shadow-2xl"
+          >
+            <MotionMedia
+              src={imageSrc}
+              alt={imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            {badge && (
+              <div className="absolute bottom-5 inset-x-5 text-center">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-accent text-accent-foreground font-[family-name:var(--font-heading)] text-xs font-bold uppercase tracking-widest shadow">
+                  {badge}
+                </span>
+              </div>
+            )}
+          </motion.div>
+
+          {/* Claims Right */}
+          <div className="flex flex-col gap-4">
             {claimsRight.map((claim, i) => (
-              <MaskedLineReveal
+              <motion.div
                 key={i}
-                text={claim}
-                tag="p"
-                delay={i * 0.15}
-                duration={1.4}
-                from="100%"
-                ease={[0.23, 1, 0.32, 1]}
-                margin=""
-                className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-[1.1] uppercase whitespace-normal [overflow-wrap:anywhere] lg:whitespace-nowrap lg:[overflow-wrap:normal]"
-              />
+                initial={reduce ? false : { opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="kit-card p-5 border border-white/10 bg-card/40 flex items-center gap-4"
+              >
+                <div className="p-2 rounded-full bg-accent/20 text-accent shrink-0">
+                  <CheckCircle2 className="size-5" />
+                </div>
+                <p className="font-[family-name:var(--font-heading)] font-semibold text-[length:var(--text-body-lg)] uppercase tracking-wide text-foreground">
+                  {claim}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>

@@ -1,19 +1,19 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import useMenuDialog from "@/components/kit/useMenuDialog";
+import FiestaSpotLogo from "@/components/ui/FiestaSpotLogo";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { backOut } from "@/components/animation/PopWords";
-import useMenuDialog from "@/components/kit/useMenuDialog";
-
-import FiestaSpotLogo from "@/components/ui/FiestaSpotLogo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+type NavItem = { name: string; href: string };
+
 type NavbarPillMenuProps = {
-  brand: string;
+  brand?: string;
   brandHref?: string;
   brandLogo?: string;
-  navItems: { name: string; href: string }[];
+  navItems?: NavItem[];
   cta?: { text: string; href: string };
   menuLabel?: string;
   closeLabel?: string;
@@ -21,150 +21,119 @@ type NavbarPillMenuProps = {
   className?: string;
 };
 
-const Roll = ({ text }: { text: string }) => (
-  <div className="relative overflow-hidden">
-    <div className="transition-transform duration-300 group-hover:-translate-y-full">{text}</div>
-    <div aria-hidden="true" className="absolute inset-x-0 top-full transition-transform duration-300 group-hover:-translate-y-full">
-      {text}
-    </div>
-  </div>
-);
+const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
-const NavbarPillMenu = ({ brandHref = "#", navItems, cta, menuLabel = "Menu", closeLabel = "Close", note, className }: NavbarPillMenuProps) => {
+const NavbarPillMenu = ({
+  brand = "Fiesta Spot",
+  brandHref = "#",
+  navItems = [],
+  cta = { text: "+966 55 197 3351", href: "tel:+966551973351" },
+  menuLabel = "Menu",
+  closeLabel = "Close",
+  note,
+  className,
+}: NavbarPillMenuProps) => {
   const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const last = useRef(0);
-  const [shown, setShown] = useState(true);
   const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
-  const panelRef = useRef<HTMLElement>(null);
-
-  const probe = () => {
-    const line = window.innerHeight * 0.05;
-    setLight(
-      Array.from(document.querySelectorAll('[data-nav-theme="light"]')).some((el) => {
-        const box = el.getBoundingClientRect();
-        return box.top <= line && box.bottom >= line;
-      })
-    );
-  };
-
-  useEffect(() => {
-    probe();
-    window.addEventListener("resize", probe);
-    return () => window.removeEventListener("resize", probe);
-  }, []);
-
-  useMotionValueEvent(scrollY, "change", (v) => {
-    const delta = v - last.current;
-    last.current = v;
-    probe();
-    if (v < 10 || delta < -6) setShown(true);
-    else if (delta > 6 && !open) setShown(false);
-  });
-
-  useMenuDialog(open, panelRef, () => setOpen(false), false);
-
-  const bar = { duration: 0.35, ease: [0.77, 0, 0.175, 1] as [number, number, number, number] };
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
+  const percent = useTransform(scrollYProgress, (v) => String(Math.round(v * 100)).padStart(2, "0"));
+  useMenuDialog(open, panelRef, () => setOpen(false));
 
   return (
     <>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="backdrop"
-            aria-hidden="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.215, 0.61, 0.355, 1] }}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[998] bg-primary/30 backdrop-blur-md"
-          />
-        )}
-      </AnimatePresence>
-
-      <motion.header
-        initial={false}
-        animate={{ y: shown || open ? 0 : "calc(-100% - 12px)" }}
-        transition={{ duration: 0.35, ease: [0.165, 0.84, 0.44, 1] }}
-        className={cn("fixed inset-x-0 top-0 z-[999] py-[clamp(0.75rem,1vw,1.25rem)]", className)}
+      <motion.nav
+        aria-label="Main"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className={cn("pointer-events-none fixed inset-0 z-50 text-foreground mix-blend-difference", className)}
       >
-        <div className="mx-auto flex w-[var(--container)] items-center justify-between gap-[var(--gap)]">
-          <a
-            href={brandHref}
-            className="flex items-center gap-2 min-w-0 whitespace-nowrap px-[0.1em] py-[0.05em] transition-transform duration-300 hover:scale-105"
-          >
-            <FiestaSpotLogo variant="full" size="md" />
-          </a>
+        <a href={brandHref} aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex items-center gap-3">
+          <FiestaSpotLogo variant="full" size="md" />
+        </a>
 
-          <div className="relative flex shrink-0 items-center gap-[clamp(0.4rem,0.6vw,0.75rem)]">
-            {cta && (
-              <a href={cta.href} className="btn-primary group min-h-0 px-[1.1em] py-[0.3em] text-[length:1.5rem] max-sm:hidden">
-                <Roll text={cta.text} />
-              </a>
-            )}
+        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[3.5rem] items-center gap-[0.75rem]">
+          {cta && (
+            <a href={cta.href} className="btn-primary flex h-[2.5rem] items-center whitespace-nowrap px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">
+              {cta.text}
+            </a>
+          )}
+          {navItems.length > 0 && (
             <button
               type="button"
               aria-expanded={open}
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? closeLabel : menuLabel}
               onClick={() => setOpen((v) => !v)}
-              className={cn(
-                "btn-secondary group min-h-0 px-[0.9em] py-[0.3em] text-[length:1.5rem] transition-colors duration-300 cursor-pointer",
-                open
-                  ? "bg-primary text-primary-foreground shadow-none hover:bg-primary hover:text-primary-foreground"
-                  : light
-                    ? "bg-transparent text-deep-foreground shadow-[inset_0_0_0_clamp(1.5px,0.15vw,2px)_color-mix(in_srgb,var(--deep-foreground)_20%,transparent)]"
-                    : "bg-background/70 text-foreground"
-              )}
+              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current cursor-pointer hover:opacity-80 transition-opacity"
             >
-              <Roll text={open ? closeLabel : menuLabel} />
-              <div aria-hidden="true" className="relative ml-[0.15em] h-[0.6em] w-[0.75em]">
-                <motion.div animate={open ? { top: "50%", rotate: 45 } : { top: "0%", rotate: 0 }} transition={bar} className="absolute left-0 h-[2px] w-full -translate-y-1/2 rounded-full bg-current" />
-                <motion.div animate={open ? { scaleX: 0 } : { scaleX: 1 }} transition={bar} className="absolute left-0 top-1/2 h-[2px] w-[70%] origin-left -translate-y-1/2 rounded-full bg-current" />
-                <motion.div animate={open ? { top: "50%", rotate: -45 } : { top: "100%", rotate: 0 }} transition={bar} className="absolute left-0 h-[2px] w-full -translate-y-1/2 rounded-full bg-current" />
-              </div>
+              <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
+              <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
             </button>
-
-            <AnimatePresence>
-              {open && (
-                <motion.nav
-                  key="menu"
-                  ref={panelRef}
-                  aria-label="Main"
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
-                  transition={{ duration: 0.5, ease: backOut(2.5), opacity: { duration: 0.2 } }}
-                  className="absolute right-0 top-[calc(100%+0.75rem)] w-[clamp(15rem,18vw,21rem)] origin-top-right rounded-[var(--radius-card)] bg-primary p-[clamp(1.25rem,2vw,2rem)] text-primary-foreground shadow-[0_1vw_3vw_color-mix(in_srgb,var(--foreground)_25%,transparent)]"
-                >
-                  <ul className="flex flex-col gap-[0.3em]">
-                    {navItems.map((item, i) => (
-                      <motion.li
-                        key={i}
-                        initial={reduce ? false : { opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.38, ease: [0.165, 0.84, 0.44, 1], delay: 0.14 + i * 0.06 }}
-                      >
-                        <a
-                          href={item.href}
-                          onClick={() => setOpen(false)}
-                          className="inline-block origin-left font-[family-name:var(--font-display,var(--font-heading))] text-[length:clamp(1.75rem,2.4vw,2.4rem)] leading-[1] uppercase transition-transform duration-300 hover:scale-105 [overflow-wrap:anywhere]"
-                        >
-                          {item.name}
-                        </a>
-                      </motion.li>
-                    ))}
-                  </ul>
-                  {note && (
-                    <p className="mt-[1.25em] border-t border-primary-foreground/20 pt-[0.9em] text-[length:1.2rem] font-bold uppercase leading-[1.2] tracking-[var(--label-tracking)] text-primary-foreground">{note}</p>
-                  )}
-                </motion.nav>
-              )}
-            </AnimatePresence>
-          </div>
+          )}
         </div>
-      </motion.header>
+
+        <div className="absolute left-[calc(var(--gutter)+2.25rem)] top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[0.75rem] lg:flex">
+          <div className="relative h-[8rem] w-px bg-current/25">
+            <motion.div style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-accent" />
+          </div>
+          <motion.p aria-hidden="true" className="text-[length:var(--text-label)] tabular-nums tracking-[0.1em] font-mono text-accent">{percent}</motion.p>
+        </div>
+      </motion.nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="panel"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={menuLabel}
+            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0 0 50vw 50vw)" }}
+            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0% round 0 0 0vw 0vw)" }}
+            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0 0 50vw 50vw)" }}
+            transition={{ duration: 0.8, ease: [0.75, 0, 0.25, 1] }}
+            className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground"
+          >
+            <div className="flex justify-end">
+              <button type="button" onClick={() => setOpen(false)} aria-label={closeLabel} className="flex size-[2.75rem] items-center justify-center rounded-full border border-current cursor-pointer">
+                <div aria-hidden="true" className="relative size-[1rem]">
+                  <div className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
+                  <div className="absolute left-0 top-1/2 h-px w-full -rotate-45 bg-current" />
+                </div>
+              </button>
+            </div>
+            <ul className="mt-[clamp(2rem,8vh,4rem)] flex flex-col items-center gap-[1rem] text-center">
+              {navItems.map((item, i) => (
+                <li key={`${i}-${item.href}`} className="overflow-hidden">
+                  <motion.a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    initial={reduce ? false : { y: "100%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.2 + i * 0.06 }}
+                    className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[0.9] tracking-[-0.02em] hover:text-accent transition-colors"
+                  >
+                    {item.name}
+                  </motion.a>
+                </li>
+              ))}
+            </ul>
+            {note && (
+              <p className="mt-8 text-center text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent opacity-90">
+                {note}
+              </p>
+            )}
+            {cta && (
+              <div className="mt-auto flex justify-center pt-[2rem]">
+                <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary w-full max-w-sm text-center">
+                  {cta.text}
+                </a>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

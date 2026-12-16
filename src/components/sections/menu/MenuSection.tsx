@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import Media from "@/components/kit/Media";
-import PopWords from "@/components/animation/PopWords";
-import NudgeOnLeave from "@/components/animation/NudgeOnLeave";
+import EraTitle from "@/components/kit/EraTitle";
+import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import { Utensils, Flame, X, Sparkles, Phone } from "lucide-react";
 
 export interface MenuItem {
@@ -356,8 +356,6 @@ const CATEGORIES = [
   { id: "kids", labelEn: "Kids Menu", labelAr: "أطباق الأطفال" }
 ] as const;
 
-const TILTS = [-4, 3, -2, 5, -5, 2];
-
 export default function MenuSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [showSheetsModal, setShowSheetsModal] = useState<boolean>(false);
@@ -368,35 +366,41 @@ export default function MenuSection() {
     : MENU_ITEMS.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="menu" className="relative isolate bg-background px-[var(--gutter)] py-[var(--section-space)] text-foreground">
-      <div className="mx-auto w-full max-w-[var(--container)]">
-        {/* Section Header */}
-        <div className="flex flex-wrap items-end justify-between gap-x-[calc(var(--gap)*3)] gap-y-[var(--gap)]">
-          <div className="min-w-0 max-w-[60rem] flex-1">
-            <PopWords
-              text="SMASH, EAT & REPEAT"
-              tag="p"
-              className="relative z-10 mb-[0.5em] w-fit max-w-full -rotate-[7deg] font-[family-name:var(--font-display,var(--font-heading))] text-[length:var(--text-h3)] leading-[0.9] uppercase text-accent [-webkit-text-stroke:calc(var(--title-stroke,0em)*3)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill]"
-            />
-            <PopWords
-              text="Our Menu"
-              tag="h2"
-              size="var(--text-h1)"
-              className="w-full text-balance font-[family-name:var(--font-heading)] font-[var(--heading-weight)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] uppercase text-primary [-webkit-text-stroke:var(--title-stroke,0em)_var(--title-stroke-color,transparent)] [paint-order:stroke_fill] [overflow-wrap:break-word]"
-            />
+    <section id="menu" className="relative isolate z-10 bg-background px-[var(--gutter)] py-[var(--section-space)] text-foreground border-t border-border/20">
+      <div className="mx-auto w-full max-w-[var(--container)] flex flex-col items-center">
+        
+        {/* Header with EraTitle */}
+        <div className="flex flex-col items-center text-center">
+          <svg viewBox="0 0 40 40" aria-hidden="true" className="h-8 w-8 text-accent lg:h-10 lg:w-10">
+            {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
+              <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
+            ))}
+          </svg>
+          <div className="h-12 w-px">
+            <DrawOnScroll d="" viewBox="0 0 1 48" strokeWidth={1} className="h-12 text-accent opacity-50" />
           </div>
+          <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
+            SMASH, EAT & REPEAT
+          </p>
+        </div>
+
+        <div className="mt-4 w-full">
+          <EraTitle text="OUR MENU" script="selection" className="uppercase text-foreground" scriptClassName="text-accent" />
+        </div>
+
+        <div className="mt-6">
           <button
             type="button"
             onClick={() => setShowSheetsModal(true)}
-            className="btn-link cursor-pointer text-[length:var(--text-body-lg)] uppercase"
+            className="btn-link cursor-pointer text-[length:var(--text-label)] uppercase text-accent"
           >
-            <Utensils className="size-5 text-primary inline mr-1" />
+            <Utensils className="size-4 text-accent inline mr-1" />
             <span>Scanned Menu Cards (قائمة الطعام المصورة) →</span>
           </button>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="mt-[calc(var(--gap)*3)] flex flex-wrap items-center gap-[calc(var(--gap)*1.2)]">
+        <div className="mt-[clamp(2rem,4vw,3.5rem)] flex flex-wrap justify-center items-center gap-3">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
@@ -406,7 +410,7 @@ export default function MenuSection() {
                 className={isActive ? "btn-primary cursor-pointer" : "btn-secondary cursor-pointer"}
               >
                 <span>{cat.labelEn}</span>
-                <span className="ml-2 text-[0.8em] opacity-80">({cat.labelAr})</span>
+                <span className="ml-1 text-[0.8em] opacity-80">({cat.labelAr})</span>
               </button>
             );
           })}
@@ -414,129 +418,117 @@ export default function MenuSection() {
 
         {/* Kids Menu Banner Highlight */}
         {activeCategory === "kids" && (
-          <div id="kids-menu" className="mt-[calc(var(--gap)*3)] p-[calc(var(--gap)*2.5)] rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div id="kids-menu" className="mt-[clamp(2rem,4vw,3rem)] w-full p-8 border border-accent/40 bg-deep text-deep-foreground flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-card rounded-full text-primary font-black text-2xl shrink-0">
+              <div className="p-3 bg-accent text-accent-foreground rounded-full text-xl font-bold shrink-0">
                 👶
               </div>
               <div>
-                <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] leading-[0.9] uppercase">Kids Menu (أطباق الأطفال)</h3>
-                <p className="mt-1 text-[length:var(--text-body-lg)] opacity-95">All main meals include crispy fries & 100% Al Rabie Orange Juice!</p>
+                <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] leading-tight uppercase text-foreground">Kids Menu (أطباق الأطفال)</h3>
+                <p className="mt-1 text-[length:var(--text-body)] opacity-90">All main meals include crispy fries & 100% Al Rabie Orange Juice!</p>
               </div>
             </div>
-            <div className="px-5 py-2 bg-accent text-accent-foreground font-bold rounded-full text-lg uppercase shadow shrink-0">
+            <div className="btn-primary pointer-events-none shrink-0">
               Starting at 15 SR
             </div>
           </div>
         )}
 
         {/* Menu Grid */}
-        <div className="mt-[calc(var(--section-space)*0.6)] grid grid-cols-1 gap-[calc(var(--gap)*2.5)] md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, index) => {
-              const tilt = TILTS[index % TILTS.length];
+            {filteredItems.map((item) => {
               return (
                 <motion.div
                   key={item.id}
                   layout
-                  initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+                  initial={reduce ? false : { opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
-                  className="h-full [container-type:inline-size]"
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3 }}
+                  className="h-full"
                 >
-                  <NudgeOnLeave className="h-full">
-                    <article className="kit-card relative flex h-full flex-col overflow-hidden p-[6cqw]">
-                      {item.imageSrc && (
-                        <div className="relative -mx-[6cqw] flex aspect-[5/4] items-center justify-center">
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-x-0 top-1/2 h-[20cqw] -translate-y-1/2 bg-[conic-gradient(var(--primary)_25%,var(--card)_0_50%,var(--primary)_0_75%,var(--card)_0)] [background-size:20cqw_20cqw]"
-                          />
-                          <div style={{ rotate: `${tilt}deg` }} className="relative z-10 aspect-[4/3] w-[64%] overflow-hidden rounded-[var(--radius-image)] shadow-[0_0_0_1.6cqw_var(--title-stroke-color,var(--card))]">
-                            <Media
-                              src={item.imageSrc}
-                              alt={item.nameEn}
-                              loading="lazy"
-                              decoding="async"
-                              draggable={false}
-                              className="size-full object-cover"
-                            />
-                          </div>
-                          {item.badge && (
-                            <p className="absolute left-[6cqw] top-[5cqw] z-20 max-w-[80%] -rotate-[6deg] truncate rounded-[0.4em] bg-accent px-[0.5em] pt-[0.3em] pb-[0.15em] font-[family-name:var(--font-display,var(--font-heading))] text-[length:min(var(--text-h3),7cqw)] leading-[0.9] uppercase text-accent-foreground shadow-[0_0_0_0.9cqw_var(--title-stroke-color,var(--card))]">
-                              {item.badge}
-                            </p>
-                          )}
-                          {item.calories && (
-                            <span className="absolute right-[6cqw] bottom-[3cqw] z-20 rounded-[0.4em] bg-foreground/85 text-background backdrop-blur-md px-[0.5em] py-[0.2em] font-mono text-xs font-bold flex items-center gap-1">
-                              <Flame className="size-3 text-accent fill-accent" />
-                              {item.calories} cal
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      <div className="mt-[4cqw] flex items-start justify-between gap-[3cqw]">
-                        <div>
-                          <h3 className="min-w-0 font-[family-name:var(--font-heading)] text-[length:min(calc(var(--text-h3)*1.15),8.5cqw)] font-[var(--heading-weight)] leading-[0.95] tracking-[var(--heading-tracking)] uppercase text-primary">
-                            {item.nameEn}
-                          </h3>
-                          <span className="text-sm font-bold text-primary block mt-0.5">{item.nameAr}</span>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <p className="font-[family-name:var(--font-heading)] text-[length:min(calc(var(--text-h3)*1.15),8.5cqw)] leading-[0.95] uppercase text-card-foreground">
-                            {item.price} SR
+                  <article className="kit-card relative flex h-full flex-col overflow-hidden p-6 border border-white/10 bg-card/40">
+                    {item.imageSrc && (
+                      <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/10 mb-5">
+                        <Media
+                          src={item.imageSrc}
+                          alt={item.nameEn}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full object-cover transition-transform duration-500 hover:scale-105"
+                        />
+                        {item.badge && (
+                          <p className="absolute top-3 left-3 bg-accent text-accent-foreground px-3 py-1 font-[family-name:var(--font-heading)] text-xs font-bold uppercase tracking-widest">
+                            {item.badge}
                           </p>
-                          {item.mealPrice && (
-                            <div className="text-xs font-bold text-accent-foreground bg-accent/30 px-2 py-0.5 rounded mt-1">
-                              Meal: {item.mealPrice} SR
-                            </div>
-                          )}
-                        </div>
+                        )}
+                        {item.calories && (
+                          <span className="absolute bottom-3 right-3 bg-black/70 text-white px-2.5 py-1 text-xs font-mono flex items-center gap-1 border border-white/10">
+                            <Flame className="size-3 text-accent fill-accent" />
+                            {item.calories} cal
+                          </span>
+                        )}
                       </div>
+                    )}
 
-                      {item.descriptionEn && (
-                        <p className="mt-[3cqw] text-[length:var(--text-body)] leading-[1.3] text-muted-foreground">
-                          {item.descriptionEn}
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-none text-foreground">
+                          {item.nameEn}
+                        </h3>
+                        <span className="text-xs font-bold text-accent block mt-1">{item.nameAr}</span>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-none uppercase text-foreground">
+                          {item.price} SR
                         </p>
-                      )}
-
-                      <div className="mt-auto pt-[4cqw] flex items-center justify-between text-xs text-muted-foreground border-t border-border/40">
-                        <span className="flex items-center gap-1 font-semibold text-primary uppercase">
-                          <Sparkles className="size-3.5" /> Fresh Smashed
-                        </span>
-                        <a
-                          href="tel:+966551973351"
-                          className="btn-link text-sm font-bold uppercase text-foreground hover:text-primary transition-colors"
-                        >
-                          Order →
-                        </a>
+                        {item.mealPrice && (
+                          <div className="text-[0.7rem] font-bold text-accent uppercase tracking-wider mt-1">
+                            Meal: {item.mealPrice} SR
+                          </div>
+                        )}
                       </div>
-                    </article>
-                  </NudgeOnLeave>
+                    </div>
+
+                    {item.descriptionEn && (
+                      <p className="mt-3 text-[length:var(--text-small)] leading-relaxed text-muted-foreground">
+                        {item.descriptionEn}
+                      </p>
+                    )}
+
+                    <div className="mt-auto pt-4 flex items-center justify-between border-t border-border/20 text-xs">
+                      <span className="flex items-center gap-1 font-semibold text-accent uppercase tracking-wider">
+                        <Sparkles className="size-3.5" /> Fresh Smashed
+                      </span>
+                      <a
+                        href="tel:+966551973351"
+                        className="btn-link text-xs font-semibold uppercase text-foreground"
+                      >
+                        Order →
+                      </a>
+                    </div>
+                  </article>
                 </motion.div>
               );
             })}
           </AnimatePresence>
         </div>
 
-        {/* Order Callout Banner */}
-        <div className="mt-[calc(var(--section-space)*0.8)] p-[calc(var(--gap)*3)] rounded-[var(--radius-card)] bg-deep text-deep-foreground text-center flex flex-col items-center justify-center shadow-xl relative overflow-hidden">
-          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] uppercase mb-3 text-balance">
-            Ready to Order Fiesta Spot?
-          </h3>
-          <p className="text-[length:var(--text-body-lg)] mb-8 opacity-95 max-w-xl text-balance">
-            Call us directly at <span className="underline font-bold">+966 55 197 3351</span> for fast takeaway or delivery.
+        {/* Call To Order Banner */}
+        <div className="mt-[clamp(3.5rem,7vw,6rem)] w-full p-10 border border-white/10 bg-deep text-deep-foreground text-center flex flex-col items-center justify-center">
+          <EraTitle text="READY TO ORDER FIESTA SPOT?" script="taste" className="uppercase text-deep-foreground" scriptClassName="text-accent" />
+          <p className="mt-4 text-[length:var(--text-body-lg)] max-w-xl opacity-90">
+            Call us directly at <span className="underline font-bold text-accent">+966 55 197 3351</span> for fast takeaway or delivery.
           </p>
-          <a
-            href="tel:+966551973351"
-            className="btn-primary text-[length:var(--text-body-lg)]"
-          >
-            <Phone className="size-5" />
-            <span>Call +966 55 197 3351</span>
-          </a>
+          <div className="mt-8">
+            <a href="tel:+966551973351" className="btn-primary text-[length:var(--text-label)]">
+              <Phone className="size-4" />
+              <span>Call +966 55 197 3351</span>
+            </a>
+          </div>
         </div>
+
       </div>
 
       {/* Scanned Menu Sheets Lightbox Modal */}
@@ -546,45 +538,45 @@ export default function MenuSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-primary/40 backdrop-blur-md p-4 md:p-8 flex flex-col items-center justify-center overflow-y-auto"
+            className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md p-4 md:p-8 flex flex-col items-center justify-center overflow-y-auto"
           >
-            <div className="relative w-full max-w-5xl kit-card rounded-[var(--radius-card)] p-6 md:p-8 text-foreground max-h-[90vh] overflow-y-auto">
+            <div className="relative w-full max-w-5xl border border-white/20 bg-deep p-6 md:p-8 text-deep-foreground max-h-[90vh] overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setShowSheetsModal(false)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-muted text-foreground hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-full border border-white/20 text-foreground hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="size-6" />
               </button>
 
               <div className="mb-6">
-                <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] uppercase text-primary">
+                <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] uppercase text-foreground">
                   Fiesta Spot Scanned Menu Cards
                 </h3>
-                <p className="text-sm text-muted-foreground">Original menu pictures provided by Fiesta Spot</p>
+                <p className="text-sm text-muted-foreground uppercase tracking-widest">Original menu pictures provided by Fiesta Spot</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="border border-border rounded-xl p-3 bg-muted/30">
-                  <h4 className="font-bold mb-3 font-[family-name:var(--font-heading)] uppercase text-lg text-primary">
+                <div className="border border-white/10 p-3 bg-black/40">
+                  <h4 className="font-bold mb-3 font-[family-name:var(--font-heading)] uppercase text-lg text-accent">
                     Main Menu Sheet (قائمة الطعام الرئيسية)
                   </h4>
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018080-6qwbzeo5.jpg"
                     alt="Fiesta Spot Main Menu"
-                    className="w-full h-auto rounded-lg shadow-sm object-contain"
+                    className="w-full h-auto object-contain"
                   />
                 </div>
 
-                <div className="border border-border rounded-xl p-3 bg-muted/30">
-                  <h4 className="font-bold mb-3 font-[family-name:var(--font-heading)] uppercase text-lg text-primary">
+                <div className="border border-white/10 p-3 bg-black/40">
+                  <h4 className="font-bold mb-3 font-[family-name:var(--font-heading)] uppercase text-lg text-accent">
                     Kids Menu Sheet (قائمة الأطفال)
                   </h4>
                   <img
                     src="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg"
                     alt="Fiesta Spot Kids Menu"
-                    className="w-full h-auto rounded-lg shadow-sm object-contain"
+                    className="w-full h-auto object-contain"
                   />
                 </div>
               </div>
