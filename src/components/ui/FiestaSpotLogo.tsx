@@ -20,12 +20,12 @@ export default function FiestaSpotLogo({ size = "md", className }: FiestaSpotLog
 
   return (
     <div className={cn("inline-flex items-center gap-2 font-[family-name:var(--font-heading)] uppercase select-none group", className)}>
-      {/* Pure, High-End Wordmark Branding - Burger icon removed per user instructions */}
-      <div className={cn("font-black tracking-wider leading-none flex items-center gap-1.5", sizeMap[size])}>
+      {/* Pure, High-End Wordmark Branding - Forced LTR to prevent reversal in Arabic mode */}
+      <div dir="ltr" className={cn("font-black tracking-wider leading-none flex items-center gap-1.5", sizeMap[size])}>
         <span className="text-primary font-black tracking-tight drop-shadow-sm transition-colors duration-300 group-hover:text-red-500">
           FIESTA
         </span>
-        <span className="text-accent font-black tracking-tight drop-shadow-sm transition-colors duration-300 group-hover:text-amber-400">
+        <span className="text-accent font-black tracking-tight drop-shadow-sm transition-colors duration-300 group-hover:text-amber-500">
           SPOT
         </span>
         <span className="inline-block size-1.5 rounded-full bg-accent animate-pulse ml-0.5" />

@@ -50,7 +50,7 @@ const FooterJuggleWordmark = ({
   return (
     <footer
       aria-label={ariaLabel ?? `${brand} footer`}
-      className={cn("relative z-10 bg-deep pt-[var(--section-space)] pb-[clamp(1.5rem,3vw,2.5rem)] text-deep-foreground border-t border-white/10", className)}
+      className={cn("relative z-10 bg-deep pt-[var(--section-space)] pb-[clamp(1.5rem,3vw,2.5rem)] text-deep-foreground border-t border-border/20", className)}
     >
       <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
         <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-accent">
@@ -74,7 +74,7 @@ const FooterJuggleWordmark = ({
             variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE_OUT } } }}
             className="block text-balance text-[length:min(var(--text-display),11vw)] uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] hover:text-accent transition-colors"
           >
-            {phone}
+            <span dir="ltr" className="inline-block">{phone}</span>
           </motion.a>
         </motion.div>
 

@@ -166,12 +166,14 @@ const HeroPopTrio = ({
               </div>
               <div className="relative flex flex-col items-center">
                 <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
-                  {words.flatMap((word, wi) => [
-                    <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                      {letters(word, 0.2 + wi * 0.12, 0.025)}
-                    </div>,
-                    wi < words.length - 1 ? " " : null,
-                  ])}
+                  <div dir="ltr" className="inline-flex flex-wrap justify-center gap-x-[0.25em]">
+                    {words.flatMap((word, wi) => [
+                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
+                        {letters(word, 0.2 + wi * 0.12, 0.025)}
+                      </div>,
+                      wi < words.length - 1 ? " " : null,
+                    ])}
+                  </div>
                 </div>
                 <motion.p
                   initial={{ clipPath: "" }}
@@ -260,7 +262,7 @@ const HeroPopTrio = ({
               </div>
               <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
                 <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] text-white lg:text-[length:min(var(--text-display),var(--fit-lg))]">
-                  <div aria-hidden="true">
+                  <div aria-hidden="true" dir="ltr" className="inline-flex flex-wrap justify-center gap-x-[0.25em]">
                     {words.flatMap((word, wi) => [
                       <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
                         {Array.from(word).map((ch, ci) => (

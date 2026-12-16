@@ -30,6 +30,10 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
   const words = (text ?? "").split(/\s+/).filter(Boolean);
   const lineOf = useWordLines(wordsRef, text ?? "");
   const lineCount = words.length ? Math.max(0, ...lineOf) + 1 : 0;
+  
+  // Detect if text is mostly English / Latin characters to enforce LTR word ordering
+  const isLatinText = /^[a-zA-Z0-9\s.,!?&'"+#-]+$/.test(text ?? "");
+
   if (!words.length && !script) return null;
   const trigger =
     play === undefined
@@ -49,7 +53,7 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
       <motion.div className="relative" {...trigger}>
         {words.length > 0 && (
           <Tag aria-label={text} className={cn("text-[length:var(--text-h1)] [overflow-wrap:anywhere]", className)}>
-            <div ref={wordsRef} aria-hidden="true">
+            <div ref={wordsRef} aria-hidden="true" dir={isLatinText ? "ltr" : undefined} className={isLatinText ? "inline-flex flex-wrap justify-center gap-x-[0.2em]" : undefined}>
               {words.flatMap((word, i) => [
                 <div key={i} data-word className="inline-block overflow-hidden pb-[0.06em] align-top">
                   <motion.div className="block" variants={lineVariants(lineOf[i] ?? 0)}>

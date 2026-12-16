@@ -63,11 +63,11 @@ const StatementCutoutLayers = ({ items = [], ariaLabel, className }: StatementCu
         {items.length > 0 && (
           <motion.div style={reduce ? undefined : { y: yShift }} className="mt-12 flex flex-wrap items-center justify-center gap-6 md:gap-10">
             {items.map((item, i) => (
-              <div key={i} className="flex flex-col items-center gap-3 kit-card p-4 border border-white/10 bg-card/40 w-36 md:w-44">
+              <div key={i} className="flex flex-col items-center gap-3 kit-card p-4 border border-border/40 bg-card shadow-sm w-36 md:w-44">
                 {item.foodKind ? (
                   <FoodIconBadge kind={item.foodKind} size="lg" />
                 ) : (
-                  <div className="size-16 rounded-full overflow-hidden border border-white/20">
+                  <div className="size-16 rounded-full overflow-hidden border border-border/30">
                     <img src={item.imageSrc || ""} alt={item.imageAlt || ""} className="size-full object-cover" />
                   </div>
                 )}

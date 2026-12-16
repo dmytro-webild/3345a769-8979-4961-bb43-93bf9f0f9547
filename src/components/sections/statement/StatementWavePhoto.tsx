@@ -30,9 +30,9 @@ const StatementWavePhoto = ({ imageSrc, imageAlt = "Fiesta Spot Brand Identity",
     <section
       ref={ref}
       aria-label={ariaLabel || imageAlt || "Brand Photo Band"}
-      className={cn("relative isolate z-10 overflow-hidden bg-deep py-[clamp(4rem,8vw,7rem)] text-deep-foreground border-t border-b border-white/10", className)}
+      className={cn("relative isolate z-10 overflow-hidden bg-deep py-[clamp(4rem,8vw,7rem)] text-deep-foreground border-t border-b border-border/20", className)}
     >
-      <div className="relative mx-auto w-[var(--container)] overflow-hidden border border-white/10 shadow-2xl h-[450px] md:h-[550px] flex items-center justify-center">
+      <div className="relative mx-auto w-[var(--container)] overflow-hidden border border-border/30 shadow-2xl h-[450px] md:h-[550px] flex items-center justify-center">
         <MotionMedia
           src={imageSrc}
           alt={imageAlt}

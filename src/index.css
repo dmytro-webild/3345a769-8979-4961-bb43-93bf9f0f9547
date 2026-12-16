@@ -7,38 +7,38 @@
 }
 
 :root {
-  --primary-cta: #e31b23;
+  --primary-cta: #d9232a;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #2d2623;
-  --secondary-cta-text: #fdfaf6;
-  --background-accent: #f59e0b;
+  --secondary-cta: #f2ebe1;
+  --secondary-cta-text: #1c1917;
+  --background-accent: #d97706;
 
-  --background: #161312;
-  --foreground: #fdfaf6;
-  --card: #221d1b;
-  --card-foreground: #fdfaf6;
-  --popover: #221d1b;
-  --popover-foreground: #fdfaf6;
-  --primary: #e31b23;
+  --background: #faf7f2;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #d9232a;
   --primary-foreground: #ffffff;
-  --secondary: #2d2623;
-  --secondary-foreground: #fdfaf6;
-  --muted: #1f1a18;
-  --muted-foreground: #c4b5a5;
-  --accent: #f59e0b;
-  --accent-foreground: #161312;
-  --deep: #100d0c;
-  --deep-foreground: #fdfaf6;
+  --secondary: #f2ebe1;
+  --secondary-foreground: #1c1917;
+  --muted: #f3ece2;
+  --muted-foreground: #6b5f57;
+  --accent: #d97706;
+  --accent-foreground: #ffffff;
+  --deep: #f3ece2;
+  --deep-foreground: #1c1917;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(245, 225, 205, 0.14);
-  --input: #1f1a18;
-  --ring: #f59e0b;
+  --border: rgba(28, 25, 23, 0.12);
+  --input: #ffffff;
+  --ring: #d9232a;
 
-  --font-heading: "Instrument Serif", "Tajawal", "Cairo", "Bodoni 72", Didot, Georgia, serif;
-  --font-body: "Archivo", "Cairo", "Tajawal", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Archivo", "Cairo", "Tajawal", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-heading: "Instrument Serif", "Cairo", "Tajawal", Georgia, serif;
+  --font-body: "Archivo", "Cairo", "Tajawal", sans-serif;
+  --font-label: "Archivo", "Cairo", "Tajawal", sans-serif;
+  --font-script: "Pinyon Script", "Cairo", cursive;
 
   --heading-weight: 400;
   --heading-tracking: -0.02em;
@@ -140,6 +140,20 @@
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
     text-transform: uppercase;
+  }
+
+  [dir="rtl"] {
+    font-family: "Cairo", "Tajawal", sans-serif;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    font-family: "Cairo", "Tajawal", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: none;
   }
 }
 

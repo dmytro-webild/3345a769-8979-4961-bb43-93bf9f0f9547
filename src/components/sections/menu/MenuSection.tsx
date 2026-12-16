@@ -507,9 +507,9 @@ export default function MenuSection() {
                   transition={{ duration: 0.3 }}
                   className="h-full"
                 >
-                  <article className="kit-card relative flex h-full flex-col overflow-hidden p-6 border border-white/10 bg-card/40">
+                  <article className="kit-card relative flex h-full flex-col overflow-hidden p-6 border border-border/40 bg-card shadow-sm hover:shadow-md transition-shadow">
                     {item.imageSrc && (
-                      <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/10 mb-5">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden border border-border/20 mb-5">
                         <Media
                           src={item.imageSrc}
                           alt={name}
@@ -518,12 +518,12 @@ export default function MenuSection() {
                           className="size-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                         {badgeText && (
-                          <p className="absolute top-3 left-3 bg-accent text-accent-foreground px-3 py-1 font-[family-name:var(--font-heading)] text-xs font-bold uppercase tracking-widest">
+                          <p className="absolute top-3 left-3 bg-accent text-accent-foreground px-3 py-1 font-[family-name:var(--font-heading)] text-xs font-bold uppercase tracking-widest shadow-sm">
                             {badgeText}
                           </p>
                         )}
                         {item.calories && (
-                          <span className="absolute bottom-3 right-3 bg-black/70 text-white px-2.5 py-1 text-xs font-mono flex items-center gap-1 border border-white/10">
+                          <span className="absolute bottom-3 right-3 bg-foreground/80 text-background px-2.5 py-1 text-xs font-mono flex items-center gap-1 border border-border/20 backdrop-blur-sm">
                             <Flame className="size-3 text-accent fill-accent" />
                             {item.calories} {t.cal}
                           </span>
@@ -575,11 +575,11 @@ export default function MenuSection() {
         </div>
 
         {/* Call To Order Banner */}
-        <div className="mt-[clamp(3.5rem,7vw,6rem)] w-full p-10 border border-white/10 bg-deep text-deep-foreground text-center flex flex-col items-center justify-center">
-          <EraTitle text={isRtl ? "جاهز للطلب من فيستا سبوت؟" : "READY TO ORDER FIESTA SPOT?"} script="taste" className="uppercase text-deep-foreground" scriptClassName="text-accent" />
+        <div className="mt-[clamp(3.5rem,7vw,6rem)] w-full p-10 border border-border/40 bg-card text-foreground text-center flex flex-col items-center justify-center shadow-md">
+          <EraTitle text={isRtl ? "جاهز للطلب من فيستا سبوت؟" : "READY TO ORDER FIESTA SPOT?"} script="taste" className="uppercase text-foreground" scriptClassName="text-accent" />
           <p className="mt-4 text-[length:var(--text-body-lg)] max-w-xl opacity-90">
             {isRtl ? "اتصل بنا مباشرة على " : "Call us directly at "}
-            <span className="underline font-bold text-accent">+966 55 197 3351</span>
+            <span dir="ltr" className="inline-block underline font-bold text-accent">+966 55 197 3351</span>
             {isRtl ? " للطلب أو الاستلام السريع." : " for fast takeaway or delivery."}
           </p>
           <div className="mt-8">
@@ -599,13 +599,13 @@ export default function MenuSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-[#100d0c]/90 backdrop-blur-md p-4 md:p-8 flex flex-col items-center justify-center overflow-y-auto"
+            className="fixed inset-0 z-[9999] bg-foreground/75 backdrop-blur-md p-4 md:p-8 flex flex-col items-center justify-center overflow-y-auto"
           >
-            <div className="relative w-full max-w-5xl border border-white/20 bg-deep p-6 md:p-8 text-deep-foreground max-h-[90vh] overflow-y-auto">
+            <div className="relative w-full max-w-5xl border border-border bg-card p-6 md:p-8 text-foreground max-h-[90vh] overflow-y-auto shadow-2xl">
               <button
                 type="button"
                 onClick={() => setShowSheetsModal(false)}
-                className="absolute top-4 right-4 p-2 rounded-full border border-white/20 text-foreground hover:bg-white/10 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-full border border-border text-foreground hover:bg-muted transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="size-6" />

@@ -57,9 +57,9 @@ const NavbarPillMenu = ({
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className={cn("pointer-events-none fixed inset-0 z-50 text-foreground mix-blend-difference", className)}
+        className={cn("pointer-events-none fixed inset-0 z-50 text-foreground", className)}
       >
-        <a href={brandHref} aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex items-center gap-3">
+        <a href={brandHref} aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex items-center gap-3 bg-card/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-border/40 shadow-sm">
           <FiestaSpotLogo variant="full" size="md" />
         </a>
 
@@ -67,14 +67,14 @@ const NavbarPillMenu = ({
           <button
             type="button"
             onClick={toggleLanguage}
-            className="flex h-[2.5rem] items-center gap-1.5 px-3 rounded-full border border-current text-xs font-bold uppercase tracking-wider hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all cursor-pointer"
+            className="flex h-[2.5rem] items-center gap-1.5 px-3.5 rounded-full border border-border/60 bg-card/90 backdrop-blur-md text-foreground text-xs font-bold uppercase tracking-wider hover:bg-accent hover:text-white hover:border-accent transition-all cursor-pointer shadow-sm"
             title={language === "en" ? "التغيير إلى العربية" : "Switch to English"}
           >
-            <Globe className="size-3.5" />
+            <Globe className="size-3.5 text-accent" />
             <span>{language === "en" ? "العربية" : "EN"}</span>
           </button>
           {cta && (
-            <a href={cta.href} className="btn-primary flex h-[2.5rem] items-center whitespace-nowrap px-[1rem] sm:px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">
+            <a href={cta.href} className="btn-primary flex h-[2.5rem] items-center whitespace-nowrap px-[1rem] sm:px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] shadow-sm">
               {t.navCall}
             </a>
           )}
@@ -84,7 +84,7 @@ const NavbarPillMenu = ({
               aria-expanded={open}
               aria-label={open ? closeLabel : menuLabel}
               onClick={() => setOpen((v) => !v)}
-              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current cursor-pointer hover:opacity-80 transition-opacity"
+              className="flex size-[2.5rem] sm:size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-border/60 bg-card/90 backdrop-blur-md text-foreground cursor-pointer hover:bg-accent hover:text-white transition-all shadow-sm"
             >
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />

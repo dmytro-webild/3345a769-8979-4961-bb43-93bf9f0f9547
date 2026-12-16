@@ -42,9 +42,9 @@ const StatementStickerCta = ({
     <section
       ref={sectionRef}
       aria-label={ariaLabel || title}
-      className={cn("relative isolate z-10 overflow-hidden bg-deep py-[var(--section-space)] text-deep-foreground border-t border-white/10", className)}
+      className={cn("relative isolate z-10 overflow-hidden bg-deep py-[var(--section-space)] text-deep-foreground border-t border-border/20", className)}
     >
-      <div className="relative mx-auto w-[var(--container)] overflow-hidden border border-white/10 shadow-2xl p-8 md:p-14 flex flex-col md:flex-row items-center gap-10 bg-card/30">
+      <div className="relative mx-auto w-[var(--container)] overflow-hidden border border-border/40 shadow-xl p-8 md:p-14 flex flex-col md:flex-row items-center gap-10 bg-card">
         <div className="relative z-10 flex flex-col items-start min-w-0 flex-1">
           {label && (
             <motion.p
@@ -88,7 +88,7 @@ const StatementStickerCta = ({
           )}
         </div>
 
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden border border-white/10 shadow-2xl shrink-0">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden border border-border/30 shadow-xl shrink-0">
           <MotionMedia src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         </div>
