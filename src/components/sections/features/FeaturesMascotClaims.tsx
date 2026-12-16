@@ -92,7 +92,7 @@ const FeaturesMascotClaims = ({
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="kit-card p-5 border border-white/10 bg-card/40 flex items-center gap-4"
+                className="kit-card p-5 border border-border/40 bg-card shadow-sm flex items-center gap-4"
               >
                 <div className="p-2 rounded-full bg-primary/20 text-primary shrink-0">
                   <CheckCircle2 className="size-5" />
@@ -138,7 +138,7 @@ const FeaturesMascotClaims = ({
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="kit-card p-5 border border-white/10 bg-card/40 flex items-center gap-4"
+                className="kit-card p-5 border border-border/40 bg-card shadow-sm flex items-center gap-4"
               >
                 <div className="p-2 rounded-full bg-accent/20 text-accent shrink-0">
                   <CheckCircle2 className="size-5" />
