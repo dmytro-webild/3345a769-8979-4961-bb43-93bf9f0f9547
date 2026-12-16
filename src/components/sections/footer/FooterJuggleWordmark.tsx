@@ -3,6 +3,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import FiestaSpotLogo from "@/components/ui/FiestaSpotLogo";
 import type { FoodIconKind } from "@/components/ui/FoodIconBadge";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,8 +17,8 @@ type Item = {
 };
 
 type FooterJuggleWordmarkProps = {
-  brand: string;
-  links: { text: string; href: string }[];
+  brand?: string;
+  links?: { text: string; href: string }[];
   copyright?: string;
   tagline?: string;
   items?: Item[];
@@ -29,14 +30,21 @@ const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 const FooterJuggleWordmark = ({
   brand = "Fiesta Spot",
-  links = [],
-  copyright = "© 2026 Fiesta Spot. All rights reserved.",
-  tagline = "SMASH, EAT & REPEAT • Call +966 55 197 3351",
   ariaLabel,
   className,
 }: FooterJuggleWordmarkProps) => {
   const reduce = useReducedMotion();
+  const { t, isRtl } = useLanguage();
   const phone = "+966 55 197 3351";
+  const tagline = t.footerTagline;
+  const copyright = t.copyright;
+  const links = [
+    { text: t.footerNavHome, href: "#" },
+    { text: t.footerNavMenu, href: "#menu" },
+    { text: t.footerNavKids, href: "#kids-menu" },
+    { text: t.footerNavCall, href: "tel:+966551973351" }
+  ];
+
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 
   return (
@@ -89,7 +97,7 @@ const FooterJuggleWordmark = ({
 
           <div className="flex flex-col items-center gap-3 lg:items-end">
             <button type="button" onClick={toTop} className="btn-link cursor-pointer text-accent">
-              Back to Top ↑
+              {isRtl ? "العودة للأعلى ↑" : "Back to Top ↑"}
             </button>
             {copyright && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{copyright}</p>}
           </div>

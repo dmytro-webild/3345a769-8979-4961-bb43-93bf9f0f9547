@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "motion/react";
 import { MotionMedia } from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -42,16 +43,20 @@ const FlowerMark = ({ className }: { className?: string }) => (
 );
 
 const HeroPopTrio = ({
-  label = "SMASH, EAT & REPEAT",
-  title = "FIESTA SPOT",
-  description,
-  cta = { text: "Call +966 55 197 3351", href: "tel:+966551973351" },
+  cta: defaultCta = { text: "Call +966 55 197 3351", href: "tel:+966551973351" },
   items = [],
   introDelay = 0.5,
   ariaLabel,
   className,
 }: HeroPopTrioProps) => {
   const reduce = useReducedMotion();
+  const { t } = useLanguage();
+  const label = t.heroLabel;
+  const title = t.heroTitle;
+  const description = t.heroDesc;
+  const cta = { text: t.heroCta, href: defaultCta.href };
+  const marquee = t.heroMarquee;
+
   const intro = true;
   const opening = intro && !reduce;
   const [done, setDone] = useState(!opening);
@@ -83,14 +88,6 @@ const HeroPopTrio = ({
     imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-holding-delicious-burger-with-beef-1600.webp?_wi=2",
     imageAlt: "Fiesta Spot smashed cheeseburger"
   };
-
-  const marquee = [
-    "100% FRESH SMASHED",
-    "BIRRIA TACOS & QUESADILLAS",
-    "CRISPY CHICKEN TENDERS",
-    "CREAMY PASTAS & KABSA",
-    "CALL +966 55 197 3351"
-  ];
 
   const { W, H } = geo;
   const top0 = H * 1.04;
@@ -289,7 +286,7 @@ const HeroPopTrio = ({
                   transition={{ duration: 0.9, ease: EASE_RISE, delay: scriptDelay }}
                   className="pointer-events-none mt-[0.1em] self-end whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 text-accent lg:text-[length:calc(var(--text-display)*0.5)]"
                 >
-                  Gourmet Dining
+                  {t.heroScript}
                 </motion.p>
               </div>
               <div className="order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]">
@@ -299,7 +296,7 @@ const HeroPopTrio = ({
                   transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
                   className="font-[family-name:var(--font-heading)] text-[length:4.5vw] uppercase leading-none text-white/90 lg:text-[clamp(1rem,1.5vw,1.375rem)]"
                 >
-                  CALL +966 55 197 3351
+                  {t.callUs}
                 </motion.p>
               </div>
             </div>

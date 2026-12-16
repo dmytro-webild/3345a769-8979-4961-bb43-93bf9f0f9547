@@ -5,12 +5,13 @@ import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
 import { MotionMedia } from "@/components/kit/Media";
 import { Phone } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type StatementStickerCtaProps = {
   label?: string;
-  title: string;
+  title?: string;
   description?: string;
   cta?: { text: string; href: string };
   imageSrc: string;
@@ -22,10 +23,7 @@ type StatementStickerCtaProps = {
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 const StatementStickerCta = ({
-  label = "Hungry yet?",
-  title = "CALL +966 55 197 3351",
-  description = "Order fresh smashed burgers, crispy wraps, birria tacos, creamy pasta, kabsa bowls, or kids menu items.",
-  cta = { text: "Call +966 55 197 3351", href: "tel:+966551973351" },
+  cta: defaultCta = { text: "Call +966 55 197 3351", href: "tel:+966551973351" },
   imageSrc,
   imageAlt = "Fiesta Spot Brand Showcase",
   ariaLabel,
@@ -33,6 +31,12 @@ const StatementStickerCta = ({
 }: StatementStickerCtaProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const { t } = useLanguage();
+
+  const label = t.ctaLabel;
+  const title = t.ctaTitle;
+  const description = t.ctaDesc;
+  const cta = { text: t.ctaButton, href: defaultCta.href };
 
   return (
     <section

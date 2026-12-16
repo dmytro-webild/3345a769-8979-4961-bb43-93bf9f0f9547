@@ -6,6 +6,7 @@ import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import EraTitle from "@/components/kit/EraTitle";
 import { MotionMedia } from "@/components/kit/Media";
 import { CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -13,12 +14,12 @@ type Sticker = { imageSrc: string; imageAlt?: string; cutout?: boolean };
 
 type FeaturesMascotClaimsProps = {
   label?: string;
-  title: string;
+  title?: string;
   imageSrc?: string;
   imageAlt?: string;
   cutout?: boolean;
-  claimsLeft: string[];
-  claimsRight: string[];
+  claimsLeft?: string[];
+  claimsRight?: string[];
   badge?: string;
   stickers?: Sticker[];
   eyes?: boolean;
@@ -33,18 +34,20 @@ type FeaturesMascotClaimsProps = {
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 const FeaturesMascotClaims = ({
-  label = "Culinary Excellence",
-  title = "SMASH EAT & REPEAT",
   imageSrc = "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3",
   imageAlt = "Fiesta Spot Gourmet Dining",
-  claimsLeft = [],
-  claimsRight = [],
-  badge = "Gourmet Quality",
   ariaLabel,
   className,
 }: FeaturesMascotClaimsProps) => {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLanguage();
+
+  const label = t.featuresLabel;
+  const title = t.featuresTitle;
+  const badge = t.featuresBadge;
+  const claimsLeft = t.claimsLeft;
+  const claimsRight = t.claimsRight;
 
   return (
     <section
