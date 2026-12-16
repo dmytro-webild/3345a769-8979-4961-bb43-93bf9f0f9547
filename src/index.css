@@ -9,35 +9,35 @@
 :root {
   --primary-cta: #e31b23;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #1e2129;
-  --secondary-cta-text: #f1f3f7;
+  --secondary-cta: #2d2623;
+  --secondary-cta-text: #fdfaf6;
   --background-accent: #f59e0b;
 
-  --background: #0b0c0f;
-  --foreground: #f8fafc;
-  --card: #15171e;
-  --card-foreground: #f8fafc;
-  --popover: #15171e;
-  --popover-foreground: #f8fafc;
+  --background: #161312;
+  --foreground: #fdfaf6;
+  --card: #221d1b;
+  --card-foreground: #fdfaf6;
+  --popover: #221d1b;
+  --popover-foreground: #fdfaf6;
   --primary: #e31b23;
   --primary-foreground: #ffffff;
-  --secondary: #1e2129;
-  --secondary-foreground: #f8fafc;
-  --muted: #181a22;
-  --muted-foreground: #94a3b8;
+  --secondary: #2d2623;
+  --secondary-foreground: #fdfaf6;
+  --muted: #1f1a18;
+  --muted-foreground: #c4b5a5;
   --accent: #f59e0b;
-  --accent-foreground: #0b0c0f;
-  --deep: #12141a;
-  --deep-foreground: #f8fafc;
+  --accent-foreground: #161312;
+  --deep: #100d0c;
+  --deep-foreground: #fdfaf6;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.12);
-  --input: #181a22;
+  --border: rgba(245, 225, 205, 0.14);
+  --input: #1f1a18;
   --ring: #f59e0b;
 
-  --font-heading: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
-  --font-body: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Instrument Serif", "Tajawal", "Cairo", "Bodoni 72", Didot, Georgia, serif;
+  --font-body: "Archivo", "Cairo", "Tajawal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Archivo", "Cairo", "Tajawal", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-script: "Pinyon Script", "Snell Roundhand", cursive;
 
   --heading-weight: 400;
@@ -217,7 +217,7 @@
   .btn-primary:hover,
   .btn-primary:focus-visible {
     border-color: #ffffff;
-    color: #0b0c0f;
+    color: #161312;
   }
 
   .btn-secondary {

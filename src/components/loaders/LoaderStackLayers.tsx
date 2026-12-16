@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -52,12 +53,14 @@ const Curtain = ({ delay, className }: { delay: number; className: string }) => 
   );
 };
 
-const LoaderStackLayers = ({ label, onComplete, layerClassNames, curtainClassNames = CURTAINS, coverClassName = "bg-primary", intro, liftAt = LIFT_AT, doneAt = DONE_AT }: LoaderStackLayersProps) => {
+const LoaderStackLayers = ({ label: propLabel, onComplete, layerClassNames, curtainClassNames = CURTAINS, coverClassName = "bg-primary", intro, liftAt = LIFT_AT, doneAt = DONE_AT }: LoaderStackLayersProps) => {
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const [lifting, setLifting] = useState(false);
   const stack = useRef<HTMLDivElement>(null);
   const done = useRef(onComplete);
+  const { t } = useLanguage();
+  const label = propLabel || t.loaderText;
 
   useEffect(() => {
     done.current = onComplete;

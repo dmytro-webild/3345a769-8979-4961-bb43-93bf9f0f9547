@@ -4,6 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
 import { MotionMedia } from "@/components/kit/Media";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -17,11 +18,13 @@ type StatementWavePhotoProps = {
   className?: string;
 };
 
-const StatementWavePhoto = ({ imageSrc, imageAlt = "Fiesta Spot Brand Identity", label, ariaLabel, className }: StatementWavePhotoProps) => {
+const StatementWavePhoto = ({ imageSrc, imageAlt = "Fiesta Spot Brand Identity", ariaLabel, className }: StatementWavePhotoProps) => {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
+  const { t } = useLanguage();
+  const label = t.waveLabel;
 
   return (
     <section

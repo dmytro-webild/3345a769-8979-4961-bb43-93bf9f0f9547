@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import EraTitle from "@/components/kit/EraTitle";
 import FoodIconBadge, { type FoodIconKind } from "@/components/ui/FoodIconBadge";
+import { useLanguage } from "@/context/LanguageContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -12,18 +13,29 @@ type Cutout = { imageSrc?: string; imageAlt?: string; cutout?: boolean; foodKind
 
 type StatementCutoutLayersProps = {
   label?: string;
-  titleLines: string[];
+  titleLines?: string[];
   items?: Cutout[];
   ariaLabel?: string;
   className?: string;
 };
 
-const StatementCutoutLayers = ({ label = "No Shortcuts", titleLines = [], items = [], ariaLabel, className }: StatementCutoutLayersProps) => {
+const StatementCutoutLayers = ({ items = [], ariaLabel, className }: StatementCutoutLayersProps) => {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const yShift = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-  const fullTitle = titleLines.join(" ");
+  const { t, isRtl } = useLanguage();
+
+  const label = t.cutoutLabel;
+  const fullTitle = t.cutoutTitleLines.join(" ");
+
+  const getItemLabel = (item: Cutout) => {
+    if (item.foodKind === "smash-burger") return isRtl ? "شرائح لحم طازجة" : "Fresh Smashed Patties";
+    if (item.foodKind === "birria-taco") return isRtl ? "بيريا تاكو وكسدية" : "Birria Tacos & Quesadillas";
+    if (item.foodKind === "crispy-chicken") return isRtl ? "دجاج مقرمش وراب" : "Crispy Chicken Tenders & Wrap";
+    if (item.foodKind === "pasta-kabsa") return isRtl ? "باستا كريمية وكبسة" : "Creamy Pastas & Kabsa Bowls";
+    return item.imageAlt || "";
+  };
 
   return (
     <section
@@ -59,9 +71,9 @@ const StatementCutoutLayers = ({ label = "No Shortcuts", titleLines = [], items 
                     <img src={item.imageSrc || ""} alt={item.imageAlt || ""} className="size-full object-cover" />
                   </div>
                 )}
-                {item.imageAlt && (
+                {getItemLabel(item) && (
                   <span className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground text-center">
-                    {item.imageAlt}
+                    {getItemLabel(item)}
                   </span>
                 )}
               </div>

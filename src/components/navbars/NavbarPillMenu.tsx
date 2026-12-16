@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import FiestaSpotLogo from "@/components/ui/FiestaSpotLogo";
+import { useLanguage } from "@/context/LanguageContext";
+import { Globe } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -38,7 +40,15 @@ const NavbarPillMenu = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
   const percent = useTransform(scrollYProgress, (v) => String(Math.round(v * 100)).padStart(2, "0"));
+  const { language, toggleLanguage, t } = useLanguage();
   useMenuDialog(open, panelRef, () => setOpen(false));
+
+  const localizedNavItems = [
+    { name: t.navMenu, href: "#menu" },
+    { name: t.navKids, href: "#kids-menu" },
+    { name: t.navMascot, href: "#mascot" },
+    { name: t.orderCall, href: "tel:+966551973351" }
+  ];
 
   return (
     <>
@@ -53,10 +63,19 @@ const NavbarPillMenu = ({
           <FiestaSpotLogo variant="full" size="md" />
         </a>
 
-        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[3.5rem] items-center gap-[0.75rem]">
+        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[3.5rem] items-center gap-[0.5rem] sm:gap-[0.75rem]">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="flex h-[2.5rem] items-center gap-1.5 px-3 rounded-full border border-current text-xs font-bold uppercase tracking-wider hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all cursor-pointer"
+            title={language === "en" ? "التغيير إلى العربية" : "Switch to English"}
+          >
+            <Globe className="size-3.5" />
+            <span>{language === "en" ? "العربية" : "EN"}</span>
+          </button>
           {cta && (
-            <a href={cta.href} className="btn-primary flex h-[2.5rem] items-center whitespace-nowrap px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">
-              {cta.text}
+            <a href={cta.href} className="btn-primary flex h-[2.5rem] items-center whitespace-nowrap px-[1rem] sm:px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">
+              {t.navCall}
             </a>
           )}
           {navItems.length > 0 && (
@@ -95,7 +114,15 @@ const NavbarPillMenu = ({
             transition={{ duration: 0.8, ease: [0.75, 0, 0.25, 1] }}
             className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground"
           >
-            <div className="flex justify-end">
+            <div className="flex justify-between items-center">
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                className="flex h-[2.5rem] items-center gap-2 px-4 rounded-full border border-accent text-accent text-xs font-bold uppercase tracking-wider hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer"
+              >
+                <Globe className="size-4" />
+                <span>{language === "en" ? "العربية (Arabic)" : "English (EN)"}</span>
+              </button>
               <button type="button" onClick={() => setOpen(false)} aria-label={closeLabel} className="flex size-[2.75rem] items-center justify-center rounded-full border border-current cursor-pointer">
                 <div aria-hidden="true" className="relative size-[1rem]">
                   <div className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
@@ -104,7 +131,7 @@ const NavbarPillMenu = ({
               </button>
             </div>
             <ul className="mt-[clamp(2rem,8vh,4rem)] flex flex-col items-center gap-[1rem] text-center">
-              {navItems.map((item, i) => (
+              {localizedNavItems.map((item, i) => (
                 <li key={`${i}-${item.href}`} className="overflow-hidden">
                   <motion.a
                     href={item.href}
@@ -121,13 +148,13 @@ const NavbarPillMenu = ({
             </ul>
             {note && (
               <p className="mt-8 text-center text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent opacity-90">
-                {note}
+                {t.announcement}
               </p>
             )}
             {cta && (
               <div className="mt-auto flex justify-center pt-[2rem]">
                 <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary w-full max-w-sm text-center">
-                  {cta.text}
+                  {t.heroCta}
                 </a>
               </div>
             )}
