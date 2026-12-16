@@ -38,23 +38,17 @@ export default function HomePage() {
               imageAlt: "Fiesta Birria Tacos"
             }
           ]}
-          sticker={{
-            useMascot: true,
-            imageAlt: "Fiesta Spot Burger Mascot - Smash, Eat & Repeat",
-            cutout: true
-          }}
         />
       </div>
 
-      {/* Mascot & Brand Claims Section */}
+      {/* Gourmet Features & Claims Section */}
       <div id="mascot" data-webild-section="FeaturesMascotClaims" data-webild-section-id="FeaturesMascotClaims-1" data-section="mascot">
         <FeaturesMascotClaims
-          label="Meet Our Mascot"
+          label="Culinary Excellence"
           title="SMASH EAT & REPEAT"
-          useMascotComponent={true}
+          useMascotComponent={false}
           imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3"
-          imageAlt="Fiesta Spot Mascot Burger Character"
-          cutout={false}
+          imageAlt="Fiesta Spot Gourmet Dining"
           claimsLeft={[
             "Fresh Smashed Patties",
             "Crispy Chicken Tenders",
@@ -65,16 +59,8 @@ export default function HomePage() {
             "Creamy Pasta & Kabsa",
             "Kids Menu Special Meals"
           ]}
-          badge="Fiesta Spot"
-          stickers={[
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-09xqf6eh.jpg?_wi=2"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg?_wi=2"
-            }
-          ]}
-          edges="top"
+          badge="Gourmet Quality"
+          edges="both"
         />
       </div>
 
@@ -132,11 +118,7 @@ export default function HomePage() {
             href: "tel:+966551973351"
           }}
           imageSrc="https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=4"
-          imageAlt="Fiesta Spot Burger Character"
-          sticker={{
-            useMascot: true,
-            imageAlt: "Fiesta Spot Mascot - Smash, Eat & Repeat"
-          }}
+          imageAlt="Fiesta Spot Brand Showcase"
         />
       </div>
     </>
