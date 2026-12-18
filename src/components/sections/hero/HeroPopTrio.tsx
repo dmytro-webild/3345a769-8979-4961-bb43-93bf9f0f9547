@@ -1,385 +1,359 @@
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "motion/react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { MotionMedia } from "@/components/kit/Media";
+import EraTitle from "@/components/kit/EraTitle";
 import { useLanguage } from "@/context/LanguageContext";
+import { Phone, Star, Sparkles, Utensils, Flame, ChevronRight, CheckCircle2 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Photo = { imageSrc: string; imageAlt?: string };
+export type PhotoItem = {
+  imageSrc: string;
+  imageAlt?: string;
+  nameEn?: string;
+  nameAr?: string;
+  tagEn?: string;
+  tagAr?: string;
+  price?: string;
+};
 
 type HeroPopTrioProps = {
   label?: string;
-  title: string;
+  title?: string;
   description?: string;
   cta?: { text: string; href: string };
-  items: Photo[];
+  items?: PhotoItem[];
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
 };
 
-const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
-const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
-const EASE_DIVE: [number, number, number, number] = [0.6, 0, 0, 1];
-const RISE_AT = 1.05;
-const DIVE_AT = 1.8;
-const INTRO_END = 2.7;
-const OPEN = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
-
-const archAt = (W: number, top: number, width: number) => {
-  const side = (W - width) / 2;
-  const r = width / 2;
-  return `inset(${top}px ${side}px 0px ${side}px round ${r}px ${r}px 0px 0px)`;
-};
-
-const FlowerMark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
-    {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
-      <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
-    ))}
-  </svg>
-);
+const DEFAULT_DISHES: PhotoItem[] = [
+  {
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3",
+    imageAlt: "Fiesta Spot smashed cheeseburger",
+    nameEn: "Fiesta Spot Smashed Cheeseburger",
+    nameAr: "برغر لحم فيستا سبوت المكبوس",
+    tagEn: "100% Fresh Beef • Melted Cheddar",
+    tagAr: "لحم مكبوس طازج 100% • جبنة شيدر غنية",
+    price: "24 SR"
+  },
+  {
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018080-6qwbzeo5.jpg",
+    imageAlt: "Fiesta Birria Tacos",
+    nameEn: "Fiesta Birria Tacos",
+    nameAr: "بيريا تاكو لحم فيستا",
+    tagEn: "Slow Cooked Beef • Dipping Broth",
+    tagAr: "لحم مطهو بعناية • مرق بيريا مركز",
+    price: "24 SR"
+  },
+  {
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=3",
+    imageAlt: "Crispy chicken tenders and Mexican fries",
+    nameEn: "Crispy Chicken Tenders & Mexican Fries",
+    nameAr: "ستربس دجاج مقرمش ومكسيكان فرايز",
+    tagEn: "Golden Crispy • Signature Dip",
+    tagAr: "قرمشة ذهبية • صوص فيستا الخاص",
+    price: "15 SR"
+  },
+  {
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg",
+    imageAlt: "Creamy Pasta & Kabsa Bowl",
+    nameEn: "Chicken Pasta & Combo Kabsa",
+    nameAr: "باستا كريمية وكبسة دجاج",
+    tagEn: "Rich Sauce • Savory Herbs",
+    tagAr: "صلصة كريمة غنية • أرز كبسة فاخر",
+    price: "28 SR"
+  }
+];
 
 const HeroPopTrio = ({
-  cta: defaultCta = { text: "Call +966 55 197 3351", href: "tel:+966551973351" },
+  cta,
   items = [],
-  introDelay = 0.5,
   ariaLabel,
   className,
 }: HeroPopTrioProps) => {
   const reduce = useReducedMotion();
-  const { t } = useLanguage();
-  const label = t.heroLabel;
-  const title = t.heroTitle;
-  const description = t.heroDesc;
-  const cta = { text: t.heroCta, href: defaultCta.href };
-  const marquee = t.heroMarquee;
+  const { t, isRtl } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const intro = true;
-  const opening = intro && !reduce;
-  const [done, setDone] = useState(!opening);
-  const [geo] = useState(() => {
-    const W = typeof window === "undefined" ? 1440 : window.innerWidth;
-    const H = typeof window === "undefined" ? 900 : window.innerHeight;
-    const wide = W >= 880;
-    return { W, H, start: W * (wide ? 0.26 : 0.5), risen: W * (wide ? 0.34 : 0.64), gap: W * (wide ? 0.02 : 0.035) };
-  });
-  const track = useRef<HTMLElement>(null);
+  // Combine passed items with detailed defaults
+  const heroDishes: PhotoItem[] = (items.length > 0 ? items : DEFAULT_DISHES).map((item, idx) => ({
+    ...DEFAULT_DISHES[idx % DEFAULT_DISHES.length],
+    ...item
+  }));
+
+  const activeDish = heroDishes[activeIndex] || heroDishes[0];
+
+  // Auto rotate dishes every 5 seconds unless hovered
+  useEffect(() => {
+    if (isHovered || reduce) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % heroDishes.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isHovered, reduce, heroDishes.length]);
+
   const { scrollY } = useScroll();
-  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / geo.H)));
-  const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
-  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 180, damping: 18 });
-  const sy = useSpring(my, { stiffness: 180, damping: 18 });
+  const bgY = useTransform(scrollY, [0, 600], ["0%", "18%"]);
+  const textY = useTransform(scrollY, [0, 500], ["0px", "60px"]);
+  const opacityFade = useTransform(scrollY, [0, 400], [1, 0.4]);
 
-  const words = title.split(/\s+/).filter(Boolean);
-  const longest = Math.max(1, ...words.map((w) => w.length));
-  const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
-  const offsets = words.map((_, wi) => words.slice(0, wi).join("").length);
-  const start = opening ? introDelay + DIVE_AT + 0.05 : introDelay;
-  const scriptDelay = opening ? introDelay + DIVE_AT + 0.35 : introDelay + words.join("").length * 0.03 + 0.4;
-  const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
-
-  const primaryPhoto = items[0] || {
-    imageSrc: "https://img.b2bpic.net/free-photo/front-view-cheesy-meat-burger-with-pickles-greens-tomatoes-wooden-desk_140725-20092.jpg",
-    imageAlt: "Front view of cheesy meat burger with pickles greens and tomatoes on the wooden desk"
-  };
-
-  const { W, H } = geo;
-  const top0 = H * 1.04;
-  const top1 = H * 0.2;
-  const topEnd = -H * 0.45;
-  const wEnd = W * 1.6;
-  const keys = (pad: number) => [
-    archAt(W, top0 - pad, geo.start + pad * 2),
-    archAt(W, top0 - pad, geo.start + pad * 2),
-    archAt(W, top1 - pad, geo.risen + pad * 2),
-    archAt(W, topEnd - pad, wEnd + pad * 2),
+  const labelText = t.heroLabel || "SMASH, EAT & REPEAT";
+  const titleText = t.heroTitle || "FIESTA SPOT";
+  const scriptText = t.heroScript || "Gourmet Dining";
+  const descText = t.heroDesc || "Smashed double patties, crunchy chicken, birria tacos, creamy pastas, kabsa bowls and fresh salads. Call +966 55 197 3351 to order!";
+  const ctaText = t.heroCta || "Call +966 55 197 3351";
+  const marqueeItems = t.heroMarquee || [
+    "100% FRESH SMASHED BEEF",
+    "BIRRIA TACOS & DIPPING BROTH",
+    "CRISPY CHICKEN TENDERS",
+    "CREAMY PASTAS & KABSA",
+    "CALL +966 55 197 3351"
   ];
-  const times = [0, RISE_AT / INTRO_END, DIVE_AT / INTRO_END, 1];
-  const archTransition: Transition = { duration: INTRO_END, delay: introDelay, times, ease: ["linear", EASE_RISE, EASE_DIVE] };
-
-  const pull = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left - r.width / 2) * 0.3);
-    my.set((e.clientY - r.top - r.height / 2) * 0.3);
-  };
-  const release = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
-  const letters = (text: string, from: number, step: number) =>
-    Array.from(text).map((ch, i) => (
-      <motion.div
-        key={i}
-        className="inline-block whitespace-pre"
-        initial={{ y: "105%" }}
-        animate={{ y: "0%" }}
-        transition={{ duration: 0.6, ease: EASE_OUT, delay: introDelay + from + i * step }}
-      >
-        {ch}
-      </motion.div>
-    ));
 
   return (
-    <section ref={track} aria-label={ariaLabel || "Hero"} className={cn("sticky top-0 z-[-1] h-svh bg-deep text-deep-foreground", className)}>
-      <div className="sticky top-0 h-svh overflow-hidden">
-        {!done && (
+    <section
+      aria-label={ariaLabel || "Hero Section"}
+      dir={isRtl ? "rtl" : "ltr"}
+      className={cn(
+        "relative min-h-[90vh] lg:min-h-screen w-full overflow-hidden bg-background text-foreground flex flex-col justify-between pt-24 lg:pt-28 pb-0 border-b border-border/20",
+        className
+      )}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Background Dish Slideshow with Overlay */}
+      <motion.div style={{ y: reduce ? 0 : bgY }} className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
           <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 0 }}
-            transition={{ duration: 0.5, delay: introDelay + DIVE_AT + 0.1 }}
-            className="pointer-events-none absolute inset-0"
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: introDelay + 0.1 }}
-              className="absolute inset-[0.75rem] rounded-[1.25rem] border border-deep-foreground/10 lg:inset-[1rem]"
-            />
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.05 }}
-              transition={{ duration: 1, delay: introDelay + 0.5 }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 whitespace-nowrap font-[family-name:var(--font-script)] text-[38vw] leading-none normal-case text-primary"
-            >
-              Gourmet
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
-              className="absolute left-1/2 top-[2rem] -ml-[0.875rem] size-[1.75rem] lg:top-[2.5rem]"
-            >
-              <FlowerMark className="size-full text-accent" />
-            </motion.div>
-            <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center">
-              <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                {letters(label, 0.35, 0.04)}
-              </div>
-              <div className="relative flex flex-col items-center">
-                <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
-                  <div dir="ltr" className="inline-flex flex-wrap justify-center gap-x-[0.25em]">
-                    {words.flatMap((word, wi) => [
-                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                        {letters(word, 0.2 + wi * 0.12, 0.025)}
-                      </div>,
-                      wi < words.length - 1 ? " " : null,
-                    ])}
-                  </div>
-                </div>
-                <motion.p
-                  initial={{ clipPath: "" }}
-                  animate={{ clipPath: "" }}
-                  transition={{ duration: 0.8, ease: EASE_RISE, delay: introDelay + 0.55 }}
-                  className="mt-[0.1em] self-end -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case text-accent"
-                >
-                  Gourmet Dining
-                </motion.p>
-                <div className="absolute top-[calc(100%+clamp(4rem,12vh,7rem))] h-[3.75rem] w-px bg-deep-foreground/15">
-                  <motion.div
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 0.9, ease: EASE_RISE, delay: introDelay + 0.3 }}
-                    className="h-full w-full origin-top bg-accent"
-                  />
-                </div>
-              </div>
-              <div className="absolute left-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden whitespace-nowrap text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                {letters("CALL +966 55 197 3351", 0.35, 0.04)}
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {!done && (
-          <>
-            <motion.div
-              aria-hidden="true"
-              initial={{ clipPath: keys(geo.gap)[0] }}
-              animate={{ clipPath: keys(geo.gap) }}
-              transition={archTransition}
-              className="pointer-events-none absolute inset-0 bg-accent/20"
-            />
-            <motion.div
-              aria-hidden="true"
-              initial={{ clipPath: keys(geo.gap - 1)[0] }}
-              animate={{ clipPath: keys(geo.gap - 1) }}
-              transition={archTransition}
-              className="pointer-events-none absolute inset-0 bg-deep"
-            />
-          </>
-        )}
-
-        <motion.div
-          initial={opening ? { clipPath: keys(0)[0] } : false}
-          animate={done ? { clipPath: OPEN } : { clipPath: keys(0) }}
-          transition={done ? { duration: 0 } : archTransition}
-          onAnimationComplete={() => setDone(true)}
-          className="absolute inset-0 text-white"
-        >
-          <motion.div
-            initial={opening ? { scale: 0.8, y: "-20vh" } : false}
-            animate={{ scale: [0.8, 0.8, 1], y: ["-20vh", "-20vh", "0vh"] }}
-            transition={opening ? { duration: INTRO_END, delay: introDelay, times: [0, DIVE_AT / INTRO_END, 1], ease: ["linear", EASE_DIVE] } : { duration: 0 }}
-            className="absolute inset-0 origin-bottom"
+            key={activeIndex}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1] }}
+            className="absolute inset-0"
           >
             <MotionMedia
-              src={primaryPhoto.imageSrc}
-              alt={primaryPhoto.imageAlt || title}
+              src={activeDish.imageSrc}
+              alt={activeDish.imageAlt || titleText}
               loading="eager"
               fetchPriority="high"
-              decoding="async"
-              style={reduce ? undefined : { y: imageY }}
-              className="absolute inset-x-0 top-0 h-[110%] w-full origin-[50%_75%] object-cover object-center"
+              className="size-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-black/45" />
-            <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-black/60 via-black/30 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
           </motion.div>
+        </AnimatePresence>
 
-          <motion.div
-            style={reduce ? undefined : { y: titleY }}
-            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] lg:pt-[clamp(4.5rem,9vh,7rem)]"
-          >
-            <div className="grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]">
-              <div className="order-2 justify-self-start overflow-hidden lg:order-1 lg:justify-self-end lg:pb-[1.5em]">
-                <motion.p
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                  className="font-[family-name:var(--font-heading)] text-[length:4.5vw] uppercase leading-none text-accent lg:text-[clamp(1rem,1.5vw,1.375rem)]"
-                >
-                  {label}
-                </motion.p>
-              </div>
-              <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
-                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] text-white lg:text-[length:min(var(--text-display),var(--fit-lg))]">
-                  <div aria-hidden="true" dir="ltr" className="inline-flex flex-wrap justify-center gap-x-[0.25em]">
-                    {words.flatMap((word, wi) => [
-                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                        {Array.from(word).map((ch, ci) => (
-                          <motion.div
-                            key={ci}
-                            className="inline-block whitespace-pre"
-                            initial={reduce ? false : { y: "120%" }}
-                            animate={{ y: "0%" }}
-                            transition={{ duration: 0.7, ease: EASE_OUT, delay: start + (offsets[wi] + ci) * 0.025 }}
-                          >
-                            {ch}
-                          </motion.div>
-                        ))}
-                      </div>,
-                      wi < words.length - 1 ? " " : null,
-                    ])}
-                  </div>
-                </h1>
-                <motion.p
-                  aria-hidden="true"
-                  initial={reduce ? false : { clipPath: "inset(-20% 100% -20% 0%)" }}
-                  animate={{ clipPath: "" }}
-                  transition={{ duration: 0.9, ease: EASE_RISE, delay: scriptDelay }}
-                  className="pointer-events-none mt-[0.1em] self-end whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 text-accent lg:text-[length:calc(var(--text-display)*0.5)]"
-                >
-                  {t.heroScript}
-                </motion.p>
-              </div>
-              <div className="order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]">
-                <motion.p
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, ease: "easeOut", delay: start + 0.3 }}
-                  className="font-[family-name:var(--font-heading)] text-[length:4.5vw] uppercase leading-none text-white/90 lg:text-[clamp(1rem,1.5vw,1.375rem)]"
-                >
-                  {t.callUs}
-                </motion.p>
-              </div>
-            </div>
+        {/* Theme-aligned Gradients */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent dir-rtl:bg-gradient-to-l" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background to-transparent" />
+      </motion.div>
 
-            {description && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: restDelay }}
-                className="mt-4 max-w-[32rem] text-center text-[length:var(--text-body)] leading-relaxed text-white/90"
-              >
-                {description}
-              </motion.p>
-            )}
-
-            {items.length > 1 && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: restDelay + 0.1 }}
-                className="mt-6 hidden lg:flex items-center gap-4"
-              >
-                {items.slice(1, 3).map((photo, i) => (
-                  <div key={i} className="size-16 overflow-hidden rounded-full border border-white/30 shadow-lg">
-                    <MotionMedia src={photo.imageSrc} alt={photo.imageAlt || ""} className="size-full object-cover" />
-                  </div>
+      {/* Main Container */}
+      <motion.div
+        style={{ y: reduce ? 0 : textY, opacity: reduce ? 1 : opacityFade }}
+        className="relative z-10 mx-auto w-[var(--container)] px-[var(--gutter)] my-auto py-[var(--section-space)]"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          {/* Left Column: Headline & Calls to Action */}
+          <div className={cn("lg:col-span-7 flex flex-col", isRtl ? "text-right items-start" : "text-left items-start")}>
+            
+            {/* Top Starburst SVG & Label */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="flex items-center gap-3 mb-4"
+            >
+              <svg viewBox="0 0 40 40" aria-hidden="true" className="h-6 w-6 text-accent shrink-0">
+                {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
+                  <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
                 ))}
-              </motion.div>
-            )}
+              </svg>
+              <span className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">
+                {labelText}
+              </span>
+            </motion.div>
 
-            {marquee.length > 0 && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: restDelay + 0.2 }}
-                className="mt-[clamp(1.5rem,4vh,3rem)] w-[min(100%,24rem)] overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)]"
+            {/* Title with EraTitle styling */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="w-full"
+            >
+              <EraTitle
+                text={titleText}
+                script={scriptText}
+                as="h1"
+                align="left"
+                className="uppercase text-foreground"
+                scriptClassName="text-accent"
+              />
+            </motion.div>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="mt-6 text-muted-foreground text-[length:var(--text-body-lg)] max-w-2xl leading-relaxed"
+            >
+              {descText}
+            </motion.p>
+
+            {/* Feature Pills */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-foreground font-semibold uppercase tracking-wider"
+            >
+              <div className="kit-card px-3.5 py-1.5 border border-border/40 bg-card flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-accent" />
+                <span>{isRtl ? "لحم طازج 100% يومياً" : "100% Fresh Beef Daily"}</span>
+              </div>
+              <div className="kit-card px-3.5 py-1.5 border border-border/40 bg-card flex items-center gap-2">
+                <Flame className="size-4 text-accent" />
+                <span>{isRtl ? "صوص فيستا السري" : "Secret Fiesta Sauce"}</span>
+              </div>
+              <div className="kit-card px-3.5 py-1.5 border border-border/40 bg-card flex items-center gap-2">
+                <Star className="size-4 text-accent fill-accent" />
+                <span>{isRtl ? "أفضل تقييم 4.9★" : "Top Rated 4.9★"}</span>
+              </div>
+            </motion.div>
+
+            {/* Standard Site Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.5 }}
+              className="mt-8 flex flex-wrap items-center gap-4 w-full sm:w-auto"
+            >
+              <a
+                href={cta?.href || "tel:+966551973351"}
+                className="btn-primary text-[length:var(--text-label)] cursor-pointer"
               >
-                <div className="flex w-max animate-[marquee-horizontal_32s_linear_infinite] motion-reduce:animate-none">
-                  {[0, 1].map((copy) => (
-                    <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0">
-                      {marquee.map((word, i) => (
-                        <p key={i} className="shrink-0 px-[1rem] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-80 text-accent font-semibold">
-                          {word} ·
-                        </p>
-                      ))}
-                    </div>
+                <Phone className="size-4" />
+                <span>{ctaText}</span>
+              </a>
+
+              <a
+                href="#menu"
+                className="btn-secondary text-[length:var(--text-label)] cursor-pointer group"
+              >
+                <Utensils className="size-4 text-accent" />
+                <span>{isRtl ? "استكشف قائمة الطعام" : "Explore Full Menu"}</span>
+                <ChevronRight className={cn("size-4 transition-transform group-hover:translate-x-1", isRtl && "rotate-180")} />
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Dish Card Showcase */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="w-full max-w-md"
+            >
+              <div className="kit-card relative border border-border/40 bg-card p-6 shadow-2xl text-card-foreground">
+                
+                {/* Floating Badge */}
+                <div className="absolute -top-3.5 right-6 inline-flex items-center gap-1.5 bg-accent text-accent-foreground px-3 py-1 font-[family-name:var(--font-heading)] text-xs font-bold uppercase tracking-widest shadow-md">
+                  <Sparkles className="size-3.5" />
+                  <span>{isRtl ? "طبق مميز" : "Featured Dish"}</span>
+                </div>
+
+                {/* Dish Photo */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden border border-border/30 mb-4 group">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeIndex}
+                      initial={{ opacity: 0, scale: 1.05 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.4 }}
+                      className="size-full"
+                    >
+                      <MotionMedia
+                        src={activeDish.imageSrc}
+                        alt={activeDish.imageAlt || "Fiesta Spot Dish"}
+                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                  
+                  {/* Price Badge */}
+                  <div className="absolute bottom-3 left-3 bg-background/90 text-accent px-3 py-1 text-sm font-bold font-[family-name:var(--font-heading)] border border-border/40 backdrop-blur-sm shadow-md">
+                    {activeDish.price || "24 SR"}
+                  </div>
+
+                  {/* Rating Badge */}
+                  <div className="absolute top-3 left-3 flex items-center gap-1 bg-background/80 px-2.5 py-1 backdrop-blur-sm border border-border/30 text-accent text-xs font-bold">
+                    <Star className="size-3.5 fill-accent" />
+                    <span>4.9</span>
+                  </div>
+                </div>
+
+                {/* Dish Meta */}
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-none text-foreground">
+                    {isRtl ? (activeDish.nameAr || activeDish.nameEn) : (activeDish.nameEn || activeDish.nameAr)}
+                  </h3>
+                  <p className="text-xs font-semibold text-accent uppercase tracking-wider mt-1">
+                    {isRtl ? (activeDish.tagAr || activeDish.tagEn) : (activeDish.tagEn || activeDish.tagAr)}
+                  </p>
+                </div>
+
+                {/* Interactive Selector Tabs */}
+                <div className="mt-5 pt-4 border-t border-border/30 flex items-center justify-between gap-2 overflow-x-auto pb-1 no-scrollbar">
+                  {heroDishes.map((dish, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveIndex(i)}
+                      className={cn(
+                        "flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase transition-all duration-200 shrink-0 border cursor-pointer",
+                        activeIndex === i
+                          ? "btn-primary shadow-sm"
+                          : "btn-secondary opacity-75 hover:opacity-100"
+                      )}
+                    >
+                      <div className="size-6 overflow-hidden border border-border/30 shrink-0">
+                        <img src={dish.imageSrc} alt="" className="size-full object-cover" />
+                      </div>
+                      <span className="max-w-[90px] truncate">
+                        {isRtl ? (dish.nameAr || dish.nameEn) : (dish.nameEn || dish.nameAr)}
+                      </span>
+                    </button>
                   ))}
                 </div>
-              </motion.div>
-            )}
-          </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
 
-          {cta && (
-            <motion.a
-              href={cta.href}
-              onMouseMove={pull}
-              onMouseLeave={release}
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: EASE_OUT, delay: restDelay + 0.2 }}
-              style={{ x: sx, y: sy }}
-              className="group absolute bottom-[clamp(1.5rem,5vh,3rem)] left-1/2 -ml-[3.5rem] flex size-[7rem] items-center justify-center rounded-full text-white"
-            >
-              <svg viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
-                <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.4} strokeWidth={1} />
-                <circle
-                  cx="56"
-                  cy="56"
-                  r="55"
-                  stroke="#f59e0b"
-                  strokeWidth={2}
-                  pathLength={1}
-                  strokeDasharray="1"
-                  strokeDashoffset="1"
-                  className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
-                />
-              </svg>
-              <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)]">{cta.text}</p>
-            </motion.a>
-          )}
-        </motion.div>
+      {/* Marquee Ticker */}
+      <div className="relative z-10 w-full overflow-hidden border-t border-border/30 bg-card/90 py-3.5 backdrop-blur-md">
+        <div className="flex w-max animate-[marquee-horizontal_32s_linear_infinite] motion-reduce:animate-none">
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-center gap-8 px-4">
+              {marqueeItems.map((item, i) => (
+                <div key={i} className="flex items-center gap-3 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-semibold text-accent">
+                  <Flame className="size-3.5 text-accent shrink-0" />
+                  <span>{item}</span>
+                  <span className="text-muted-foreground/40 ml-4">•</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

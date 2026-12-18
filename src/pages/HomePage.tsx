@@ -26,16 +26,40 @@ export default function HomePage() {
           introDelay={0.5}
           items={[
             {
-              imageSrc: "photo://fiesta spot gourmet smashed cheeseburger",
-              imageAlt: "Fiesta Spot smashed cheeseburger"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018081-bzmak8fi.jpg?_wi=3",
+              imageAlt: "Fiesta Spot smashed cheeseburger",
+              nameEn: "Fiesta Spot Smashed Cheeseburger",
+              nameAr: "برغر لحم فيستا سبوت المكبوس",
+              tagEn: "100% Fresh Beef • Melted Cheddar",
+              tagAr: "لحم مكبوس طازج 100% • جبنة شيدر غنية",
+              price: "24 SR"
             },
             {
-              imageSrc: "photo://crispy chicken tenders and mexican fries",
-              imageAlt: "Crispy chicken tenders and Mexican fries"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018080-6qwbzeo5.jpg",
+              imageAlt: "Fiesta Birria Tacos",
+              nameEn: "Fiesta Birria Tacos",
+              nameAr: "بيريا تاكو لحم فيستا",
+              tagEn: "Slow Cooked Beef • Dipping Broth",
+              tagAr: "لحم مطهو بعناية • مرق بيريا مركز",
+              price: "24 SR"
             },
             {
-              imageSrc: "photo://fiesta beef birria tacos with dipping sauce",
-              imageAlt: "Fiesta Birria Tacos"
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=3",
+              imageAlt: "Crispy chicken tenders and Mexican fries",
+              nameEn: "Crispy Chicken Tenders & Mexican Fries",
+              nameAr: "ستربس دجاج مقرمش ومكسيكان فرايز",
+              tagEn: "Golden Crispy • Signature Dip",
+              tagAr: "قرمشة ذهبية • صوص فيستا الخاص",
+              price: "15 SR"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MADSCziAlAb5QOvY6wGFqwkeep/uploaded-1795961018075-7zau5ob6.jpg",
+              imageAlt: "Creamy Pasta & Kabsa Bowl",
+              nameEn: "Chicken Pasta & Combo Kabsa",
+              nameAr: "باستا كريمية وكبسة دجاج",
+              tagEn: "Rich Sauce • Savory Herbs",
+              tagAr: "صلصة كريمة غنية • أرز كبسة فاخر",
+              price: "28 SR"
             }
           ]}
         />
