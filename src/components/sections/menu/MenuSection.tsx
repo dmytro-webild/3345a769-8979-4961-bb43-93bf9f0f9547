@@ -35,7 +35,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "مزيج لذيذ من اللحم المتبل والدجاج الطري في تاكو محمص طري.",
     badge: "Popular",
     badgeAr: "الأكثر طلباً",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-holding-delicious-burger-with-beef-1600.webp?_wi=1"
+    imageSrc: "photo://mexican soft beef and chicken tacos"
   },
   {
     id: "m2",
@@ -47,7 +47,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 470,
     descriptionEn: "Grilled chicken layered with melted cheese blend toasted to perfection.",
     descriptionAr: "دجاج مشوي مع طبقات الجبن المذاب المحمص بعناية.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fast-food-menu-two-person-cafe-1600.webp?_wi=1"
+    imageSrc: "photo://grilled chicken quesadilla with melted cheese"
   },
   {
     id: "m3",
@@ -61,7 +61,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "تاكو لحم بيريا عصاري مطهو بطيئ يقدم مع صوص التغميس الغني.",
     badge: "Chef Special",
     badgeAr: "خاص بالشيف",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp?_wi=1"
+    imageSrc: "photo://slow cooked beef birria tacos with dipping consume"
   },
   {
     id: "m4",
@@ -75,7 +75,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "شريحتان من اللحم الطازج المكبوس على الصاج مع الجبن المذاب.",
     badge: "Best Seller",
     badgeAr: "الأكثر مبيعاً",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/still-life-delicious-american-hamburger-1600.webp"
+    imageSrc: "photo://gourmet double smashed beef cheeseburger"
   },
   {
     id: "m5",
@@ -87,7 +87,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 410,
     descriptionEn: "Smashed beef patty, melted cheese, pickles & Fiesta sauce.",
     descriptionAr: "شريحة لحم مكبوسة طازجة، جبن مذاب، مخلل وصوص فيستا الخاص.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-tasty-double-burger-with-1600.webp?_wi=1"
+    imageSrc: "photo://classic smashed beef cheeseburger with pickles"
   },
   {
     id: "m6",
@@ -101,7 +101,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "طبقتان من فيليه الدجاج الذهبي المقرمش مع صوص المايونيز الخاص.",
     badge: "Extra Crispy",
     badgeAr: "مقرمش مضاعف",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-burger-served-with-fries-basket-1600.webp?_wi=1"
+    imageSrc: "photo://double crispy chicken burger with lettuce"
   },
   {
     id: "m7",
@@ -113,7 +113,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 575,
     descriptionEn: "Crispy chicken breast with fresh lettuce, pickles & sauce.",
     descriptionAr: "صدر دجاج مقرمش مع الخس الطازج والمخلل والصوص.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/closeup-shot-tasty-looking-burger-isolated-1600.webp"
+    imageSrc: "photo://crispy chicken burger sandwich"
   },
   {
     id: "m8",
@@ -125,7 +125,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 455,
     descriptionEn: "Crispy chicken tenders wrapped in warm tortilla with fresh sauce.",
     descriptionAr: "سترپس دجاج مقرمشة ملفوفة في خبز التورتيلا مع الصوص الطازج.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-enjoying-some-takeaway-burger-1600.webp?_wi=1"
+    imageSrc: "photo://crispy chicken tender wrap sandwich"
   },
   {
     id: "m9",
@@ -137,7 +137,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 545,
     descriptionEn: "Jumbo fajita grilled chicken with peppers and house spices.",
     descriptionAr: "فاهيتا دجاج جامبو مشوية مع الفلفل الرومي وبهارات البيت.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/burger-menu-two-pax-with-soft-1600.webp"
+    imageSrc: "photo://chicken fajita wrap sandwich with peppers"
   },
 
   // Pastas & Kabsa
@@ -150,7 +150,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 742,
     descriptionEn: "Creamy garlic white pasta topped with seasoned grilled chicken.",
     descriptionAr: "باستا كريمية بيضاء بالثوم مغطاة بالدجاج المشوي المتبل.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=1"
+    imageSrc: "photo://creamy chicken fettuccine pasta with parmesan"
   },
   {
     id: "p2",
@@ -161,7 +161,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 675,
     descriptionEn: "Penne pasta with fresh sauteed garden vegetables in creamy tomato sauce.",
     descriptionAr: "باستا بيني مع خضار البستان الطازجة في صوص الطماطم الكريمي.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=1"
+    imageSrc: "photo://penne vegetable pasta with fresh tomatoes"
   },
   {
     id: "p3",
@@ -174,7 +174,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "باستا مأكولات بحرية غنية مع السلمون المشوي والربيان الطري.",
     badge: "Premium",
     badgeAr: "فاخر",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=2"
+    imageSrc: "photo://seafood salmon and shrimp pasta in creamy sauce"
   },
   {
     id: "p4",
@@ -185,7 +185,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 785,
     descriptionEn: "Classic Italian beef bolognese sauce served over al dente pasta.",
     descriptionAr: "صوص بولونيز اللحم الإيطالي الكلاسيكي على باستا طازجة.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=2"
+    imageSrc: "photo://classic beef bolognese spaghetti pasta"
   },
   {
     id: "p5",
@@ -198,7 +198,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "أرز كبسة فاخر مغطى بالدجاج المشوي والربيان الشهي.",
     badge: "House Favorite",
     badgeAr: "مفضل المكان",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=3"
+    imageSrc: "photo://spiced kabsa rice bowl with grilled chicken and shrimp"
   },
   {
     id: "p6",
@@ -209,7 +209,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 813,
     descriptionEn: "Spiced aromatically seasoned kabsa rice topped with tender roasted chicken.",
     descriptionAr: "أرز كبسة متبل بالبهارات العطرية مغطى بالدجاج المحمر الطري.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=3"
+    imageSrc: "photo://traditional chicken kabsa rice dish with roasted chicken"
   },
   {
     id: "p7",
@@ -220,7 +220,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 784,
     descriptionEn: "Flavorful kabsa rice served with grilled spiced shrimp.",
     descriptionAr: "أرز كبسة شهي يقدم مع الربيان المشوي المتبل.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=4"
+    imageSrc: "photo://grilled shrimp over spiced kabsa rice"
   },
 
   // Salads
@@ -235,7 +235,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "خضراوات طازجة مع شريحة سلمون مشوي، أفوكادو وخل الليمون.",
     badge: "Healthy Choice",
     badgeAr: "خيار صحي",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=1"
+    imageSrc: "photo://grilled salmon salad bowl with fresh greens and avocado"
   },
   {
     id: "s2",
@@ -246,7 +246,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 398,
     descriptionEn: "Crisp salad greens topped with sliced grilled chicken breast.",
     descriptionAr: "سلطة الخضار الطازجة مغطاة بشرائح صدر الدجاج المشوي.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=2"
+    imageSrc: "photo://grilled chicken breast salad bowl with fresh greens"
   },
   {
     id: "s3",
@@ -257,7 +257,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 285,
     descriptionEn: "Signature Fiesta mix salad with corn, beans, bell peppers & house dressing.",
     descriptionAr: "سلطة فيستا الخاصة مع الذرة والفاصوليا والفلفل وتتبيلة البيت.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=3"
+    imageSrc: "photo://fresh fiesta corn and black bean salad with bell peppers"
   },
 
   // Sides & Sauces
@@ -273,7 +273,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "بطاطس مقلية متبلة (خيار إضافة دجاج وجبن مذاب بـ 24 ر.س / 745 سعرة).",
     badge: "Must Try",
     badgeAr: "جربها الآن",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-sweet-potato-fries-with-1600.webp?_wi=4"
+    imageSrc: "photo://seasoned mexican crinkle cut french fries with cheese"
   },
   {
     id: "sd2",
@@ -284,7 +284,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 325,
     descriptionEn: "3 pieces of crispy chicken tenders served with dipping sauce.",
     descriptionAr: "3 قطع أصابع دجاج مقرمشة تقدم مع صوص التغميس.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=1"
+    imageSrc: "photo://crispy golden chicken tenders with dipping sauce"
   },
   {
     id: "sd3",
@@ -295,7 +295,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 240,
     descriptionEn: "Single seasoned beef taco in crisp corn shell.",
     descriptionAr: "تاكو لحم متبل في مقرمشة التاكو.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp?_wi=2"
+    imageSrc: "photo://crisp beef taco shell"
   },
   {
     id: "sd4",
@@ -306,7 +306,7 @@ const MENU_ITEMS: MenuItem[] = [
     calories: 235,
     descriptionEn: "Single grilled chicken taco.",
     descriptionAr: "تاكو دجاج مشوي متبل.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fast-food-menu-two-person-cafe-1600.webp?_wi=2"
+    imageSrc: "photo://crisp chicken taco shell"
   },
   {
     id: "sd5",
@@ -316,7 +316,7 @@ const MENU_ITEMS: MenuItem[] = [
     price: 2,
     descriptionEn: "Fiesta Sauce (2 SR) • Feta Sauce (2 SR) • Hot Sauce (2 SR)",
     descriptionAr: "صوص فيستا (2 ر.س) • صوص فيتا (2 ر.س) • صوص حار (2 ر.س)",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=2"
+    imageSrc: "photo://gourmet dipping sauces in small bowls"
   },
 
   // Kids Menu
@@ -330,7 +330,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "أصابع دجاج مقرمشة + بطاطس مقلية + عصير برتقال 100%.",
     badge: "Includes Fries & Juice",
     badgeAr: "يشمل البطاطس والعصير",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=3"
+    imageSrc: "photo://kids meal crispy chicken tenders with french fries and juice"
   },
   {
     id: "k2",
@@ -342,7 +342,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "دجاج راب مقرمش للأطفال + بطاطس مقلية + عصير برتقال.",
     badge: "Includes Fries & Juice",
     badgeAr: "يشمل البطاطس والعصير",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-enjoying-some-takeaway-burger-1600.webp?_wi=2"
+    imageSrc: "photo://kids chicken wrap meal with french fries"
   },
   {
     id: "k3",
@@ -354,7 +354,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "برغر لحم طازج + بطاطس مقلية + عصير برتقال 100%.",
     badge: "Includes Fries & Juice",
     badgeAr: "يشمل البطاطس والعصير",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-tasty-double-burger-with-1600.webp?_wi=2"
+    imageSrc: "photo://kids beef burger meal with fries"
   },
   {
     id: "k4",
@@ -366,7 +366,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "برغر دجاج مقرمش + بطاطس مقلية + عصير برتقال 100%.",
     badge: "Includes Fries & Juice",
     badgeAr: "يشمل البطاطس والعصير",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-burger-served-with-fries-basket-1600.webp?_wi=2"
+    imageSrc: "photo://kids crispy chicken burger meal"
   },
   {
     id: "k5",
@@ -378,7 +378,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "باستا كريمية بصوص الجبن (إضافة دجاج +4 ر.س).",
     badge: "+Chicken Option",
     badgeAr: "خيار إضافة دجاج",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/close-up-delicious-fast-food-meal-1600.webp?_wi=5"
+    imageSrc: "photo://creamy mac and cheese pasta bowl for kids"
   },
   {
     id: "k6",
@@ -390,7 +390,7 @@ const MENU_ITEMS: MenuItem[] = [
     descriptionAr: "باستا مكس بصوص مشكل (إضافة دجاج +4 ر.س).",
     badge: "+Chicken Option",
     badgeAr: "خيار إضافة دجاج",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/high-angle-delicious-looking-hamburger-arrangement-1600.webp?_wi=4"
+    imageSrc: "photo://kids mixed sauce pasta meal bowl"
   }
 ];
 

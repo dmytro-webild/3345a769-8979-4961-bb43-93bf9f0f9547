@@ -85,7 +85,7 @@ const HeroPopTrio = ({
   const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
 
   const primaryPhoto = items[0] || {
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-holding-delicious-burger-with-beef-1600.webp?_wi=2",
+    imageSrc: "photo://fiesta spot gourmet smashed cheeseburger",
     imageAlt: "Fiesta Spot smashed cheeseburger"
   };
 
