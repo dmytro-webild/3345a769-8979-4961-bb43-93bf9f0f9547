@@ -85,8 +85,8 @@ const HeroPopTrio = ({
   const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
 
   const primaryPhoto = items[0] || {
-    imageSrc: "photo://fiesta spot gourmet smashed cheeseburger",
-    imageAlt: "Fiesta Spot smashed cheeseburger"
+    imageSrc: "https://img.b2bpic.net/free-photo/front-view-cheesy-meat-burger-with-pickles-greens-tomatoes-wooden-desk_140725-20092.jpg",
+    imageAlt: "Front view of cheesy meat burger with pickles greens and tomatoes on the wooden desk"
   };
 
   const { W, H } = geo;
