@@ -26,15 +26,15 @@ export default function HomePage() {
           introDelay={0.5}
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/person-holding-delicious-burger-with-beef-1600.webp?_wi=2",
+              imageSrc: "photo://fiesta spot gourmet smashed cheeseburger",
               imageAlt: "Fiesta Spot smashed cheeseburger"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/chicken-nuggets-with-french-fries-wooden-1600.webp?_wi=4",
+              imageSrc: "photo://crispy chicken tenders and mexican fries",
               imageAlt: "Crispy chicken tenders and Mexican fries"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/burger-restaurant/fresh-hamburger-black-gloves-1600.webp?_wi=3",
+              imageSrc: "photo://fiesta beef birria tacos with dipping sauce",
               imageAlt: "Fiesta Birria Tacos"
             }
           ]}
